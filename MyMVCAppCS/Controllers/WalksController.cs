@@ -765,7 +765,7 @@ namespace MyMVCAppCS.Controllers
             repository.AddWalkSummitsVisited(arHillAscents);
 
             //--Todo call ImageResizer for each source image
-            string strsourceDir = Request.Form["walkimages_sourcedir"];
+            //string strsourceDir = Request.Form["walkimages_sourcedir"];
             string strDestinationDir = this.Server.MapPath("~/Content/images/") + Request.Form["walkimages_destinationdir"] + "\\";
             string strImageNamePrefix = Request.Form["walkfiles_nameprefix"];
 
@@ -776,8 +776,8 @@ namespace MyMVCAppCS.Controllers
 
             ImageResizer imgResizer = new ImageResizer(Request.Form["walkimages_sourcedir"], strDestinationDir, strImageNamePrefix, shCanvasWidth, shCanvasHeight);
             imgResizer.WalkTitle = Request.Form["WalkTitle"];
-            bool b = imgResizer.ResizeImagesInDirectory();
-
+            imgResizer.ResizeImagesInDirectory();
+            
             //--TODO change this based on new form values for template name etc
             List<Walk_AssociatedFile> arWalkAssociatedFiles = WalkingStick.FillWalkAssociatedFilesUsingNameTemplate(
                 iWalkID,
@@ -942,7 +942,7 @@ namespace MyMVCAppCS.Controllers
         {
             string strPathToRoot = Server.MapPath("~/Content/images/");
             string strFullPathDestDir = strPathToRoot + relativedir;
-            string strFullPathToNamePrefix = strFullPathDestDir + "\\" + nameprefix;
+            //string strFullPathToNamePrefix = strFullPathDestDir + "\\" + nameprefix;
 
             //-----Are there any files in the directory matching the specified name prefix?----
 
