@@ -1,8 +1,7 @@
-﻿using System;
+﻿
 using System.Collections.Generic;
 using System.Linq;
 using MyMVCApp.DALEF.Entities;
-using System.Web;
 
 namespace MyMVCAppCS.Models
 {

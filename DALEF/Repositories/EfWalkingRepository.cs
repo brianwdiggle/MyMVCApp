@@ -772,17 +772,22 @@ namespace MyMVCApp.DALEF.Repositories
         //------ Associated files ------------------------------
         public IQueryable<Walk_AssociatedFile> GetAllImages()
         {
-            // TODO: Apply your image file-type filter from SqlWalkingRepository.GetAllImages
-            return _db.Walk_AssociatedFiles;
+
+            return _db.Walk_AssociatedFiles
+                      .Include(w => w.Walk)
+                      .Where(walkImage => walkImage.WalkAssociatedFileType == "Image");
         }
+
         public IQueryable<Walk_AssociatedFile> GetAllImagesWithCaptions()
         {
-            IQueryable<Walk_AssociatedFile> walkImages = from walkImage in _db.Walk_AssociatedFiles
-                                                         where walkImage.WalkAssociatedFileType == "Image" && walkImage.WalkAssociatedFileCaption.Length > 0
-                                                         select walkImage;
-
-            return walkImages;
+            return _db.Walk_AssociatedFiles
+                      .Include(w => w.Walk)
+                      .Where(walkImage => walkImage.WalkAssociatedFileType == "Image"
+                                       && walkImage.WalkAssociatedFileCaption != null
+                                       && EF.Functions.Like(walkImage.WalkAssociatedFileCaption, "_%"));
         }
+
+
         //------ Associated File types --------------------------
         public IQueryable<Walk_AssociatedFile_Type> GetAssociatedFileTypes()
         {
