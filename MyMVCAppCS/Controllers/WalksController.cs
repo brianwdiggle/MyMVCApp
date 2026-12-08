@@ -1,27 +1,26 @@
 ﻿
-using System.Web.Mvc;
 using System.Linq;
+using System.Web.Mvc;
 
 namespace MyMVCAppCS.Controllers
 {
-    using System;
-    using System.IO;
-    using System.Collections.Generic;
-    using System.Web;
-    using System.Web.Configuration;
-
-    using MyMVCApp.DAL;
-    using MyMVCApp.Model;
-    using MyMVCApp.ImagePreparer;
-
-    using MyMVCAppCS.Models;
-    using MyMVCAppCS.ViewModels;
+    using GeoUK;
     using GeoUK.Coordinates;
     using GeoUK.Ellipsoids;
     using GeoUK.Projections;
-    using GeoUK;
-    using System.Configuration;
-
+    using MyMVCApp.DALEF;
+    using MyMVCApp.DALEF.Repositories;
+    using MyMVCApp.DALEF.Interfaces;
+    using MyMVCApp.DALEF.Entities;
+    using MyMVCApp.ImagePreparer;
+    using MyMVCApp.Model;
+    using MyMVCAppCS.Models;
+    using MyMVCAppCS.ViewModels;
+    using System;
+    using System.Collections.Generic;
+    using System.IO;
+    using System.Web;
+    using System.Web.Configuration;
 
     #region "Page Actions"
 
@@ -33,7 +32,7 @@ namespace MyMVCAppCS.Controllers
 
         public WalksController()
         {
-            this.repository = new SqlWalkingRepository(SessionSingleton.Current.ConnectionString);
+            this.repository = new EfWalkingRepository(SessionSingleton.Current.ConnectionString);
         }
 
         //
@@ -68,11 +67,21 @@ namespace MyMVCAppCS.Controllers
 
         }
 
-
+        /// <summary>
+        /// Return all Hill classes
+        /// Note: This has been updated to Entity Framework 3.1.2
+        /// </summary>
+        /// <returns></returns>
         public ActionResult HillClasses()
         {
-            var iqHillClasses =
-                this.repository.GetAllHillClassifications().OrderBy(classification => classification.Classname);
+            var efRepo = new EfWalkingRepository(SessionSingleton.Current.ConnectionString);
+
+
+            var iqHillClasses = efRepo.GetAllHillClassifications()
+                                          .OrderBy(classification => classification.Classname);
+
+            //var iqHillClasses =
+            //    this.repository.GetAllHillClassifications().OrderBy(classification => classification.Classname);
 
             return this.View(iqHillClasses);
         }
@@ -86,7 +95,6 @@ namespace MyMVCAppCS.Controllers
         /// <returns></returns>
         public ActionResult HillsByArea(string id, string orderBy = "NameAsc", int page = 1)
         {
-           // var IQHillsInWalkingArea = this.repository.FindHillsByArea(id);
 
             IQueryable<Hill> iqHillsInWalkingArea;
 
@@ -510,7 +518,7 @@ namespace MyMVCAppCS.Controllers
 
         // -------------------------------------------------------------------------------------
         //  Function: Details(Walk ID)
-        //  URL     : /Walks/WalksByDate/OrderBy/{page}
+        //  URL     : /Walks/Details/{WalkID}
         //  Descr   : Return a list of walks by date, order as per the OrderBy parameter
         // --------------------------------------------------------------------------------------
         public ActionResult Details(int? id)
@@ -519,19 +527,22 @@ namespace MyMVCAppCS.Controllers
 
             if (!id.HasValue)
             {
-                return RedirectToAction("Index"); // Redirect to the markers index page if no id specified.
+                return RedirectToAction("Index"); // Redirect to walks index page if no id specified.
             }
 
 
             int iShowMap = 0;
 
             Walk oWalk = this.repository.GetWalkDetails(walkId);
-
+            if (oWalk == null)
+            {
+                return RedirectToAction("Index"); // Redirect to the walks index page if walk found.
+            }
             string strTotalTime = WalkingStick.ConvertTotalTimeToString(oWalk.WalkTotalTime, false);
             ViewData["TotalTime"] = strTotalTime;
 
             // ---If there is a GPX track file for this walk, then read this in from file, and prepare data needed for leaflet to overlay the track.
-            var oGPXs = oWalk.Walk_AssociatedFiles.Where(w => w.Walk_AssociatedFile_Type == "GPX File");
+            var oGPXs = oWalk.Walk_AssociatedFiles.Where(w => w.WalkAssociatedFileType == "GPX File");
 
             if (oGPXs !=null && oGPXs.GetEnumerator().MoveNext())
             {
@@ -539,7 +550,7 @@ namespace MyMVCAppCS.Controllers
 
                 foreach (Walk_AssociatedFile waf in oGPXs)
                 {
-                    lstTrackpoints = WalkingStick.LoadTrackFromGPXFile(waf.Walk_AssociatedFile_Name, this.Server.MapPath("~/Content/images/").Replace("\\", "/"));
+                    lstTrackpoints = WalkingStick.LoadTrackFromGPXFile(waf.WalkAssociatedFileName, this.Server.MapPath("~/Content/images/").Replace("\\", "/"));
                 }
                 if (lstTrackpoints.Count > 0)
                 {
@@ -550,7 +561,7 @@ namespace MyMVCAppCS.Controllers
 
 
             // ---If there is a GPX route file for this walk, then read this in from file, and prepare data needed for leaflet to overlay the track.
-            oGPXs = oWalk.Walk_AssociatedFiles.Where(w => w.Walk_AssociatedFile_Type == "GPX File with Route");
+            oGPXs = oWalk.Walk_AssociatedFiles.Where(w => w.WalkAssociatedFileType == "GPX File with Route");
 
             if (oGPXs != null && oGPXs.GetEnumerator().MoveNext())
             {
@@ -558,7 +569,7 @@ namespace MyMVCAppCS.Controllers
 
                 foreach (Walk_AssociatedFile waf in oGPXs)
                 {
-                    lstTrackpoints = WalkingStick.LoadRouteFromGPXFile(waf.Walk_AssociatedFile_Name, this.Server.MapPath("~/Content/images/").Replace("\\", "/"));
+                    lstTrackpoints = WalkingStick.LoadRouteFromGPXFile(waf.WalkAssociatedFileName, this.Server.MapPath("~/Content/images/").Replace("\\", "/"));
                 }
 
                 if (lstTrackpoints.Count > 0)
@@ -573,15 +584,15 @@ namespace MyMVCAppCS.Controllers
             //----Prepare map markers for the ascents------------------
             List<MapMarker> lstAscentMarkers = new List<MapMarker>();
 
-            foreach(HillAscent oHillAscent in oWalk.HillAscents)
+            foreach(HillAscent oHillAscent in oWalk.HillAscent)
             {
-                if (oHillAscent.Hill.Metres!=0 && oHillAscent.Hill.Xcoord !=null && oHillAscent.Hill.Ycoord != null)
+                if (oHillAscent.HillnumberNavigation.Metres!=0 && oHillAscent.HillnumberNavigation.Xcoord !=null && oHillAscent.HillnumberNavigation.Ycoord != null)
                 {
                     MapMarker oMM = new MapMarker
                     {
-                        elevation = oHillAscent.Hill.Metres,
-                        latitude = (double)oHillAscent.Hill.Latitude,
-                        longtitude = (double)oHillAscent.Hill.Longitude,
+                        elevation = oHillAscent.HillnumberNavigation.Metres,
+                        latitude = (double)oHillAscent.HillnumberNavigation.Latitude,
+                        longtitude = (double)oHillAscent.HillnumberNavigation.Longitude,
                         popupText = WalkingStick.HillAscentMarkerPopup(oHillAscent)
                     };
                     lstAscentMarkers.Add(oMM);
@@ -591,40 +602,40 @@ namespace MyMVCAppCS.Controllers
             }
 
             ///----Call utility function to get description of ascent number
-            if (oWalk.HillAscents != null && oWalk.HillAscents.Count>0)
+            if (oWalk.HillAscent != null && oWalk.HillAscent.Count>0)
             {
-                string strAscentNumber = WalkingStick.HillAscentNumber(oWalk.HillAscents[0].Hill.HillAscents.ToList(), oWalk.WalkDate);
+                string strAscentNumber = WalkingStick.HillAscentNumber(oWalk.HillAscent.ElementAt(0).HillnumberNavigation.HillAscent.ToList(), oWalk.WalkDate);
                 ViewData["AscentNumber"] = strAscentNumber;
             }
 
             ///----Prepare data about marker markers associated the walk
             List<MapMarker> lstMarkerMarkers = new List<MapMarker>();
-            foreach(Marker_Observation oMO in oWalk.Marker_Observations)
+            foreach(Marker_Observation oMO in oWalk.Marker_Observation)
             {
-                if (oMO.Marker.GPS_Reference.Trim() != "")
+                if (oMO.Marker.GpsReference.Trim() != "")
                 {
                     MapMarker oMM = new MapMarker
                     {
-                        OSMap10= oMO.Marker.GPS_Reference,
+                        OSMap10= oMO.Marker.GpsReference,
                         popupText = WalkingStick.MarkerObservationPopup(oMO, false)
                     };
                     lstMarkerMarkers.Add(oMM);
                     iShowMap = 1;
-                }else if (oMO.Marker.Hill !=null && oMO.Marker.Hill.Gridref10!=null && oMO.Marker.Hill.Gridref10.Trim() !="")
+                }else if (oMO.Marker.HillnumberNavigation !=null && oMO.Marker.HillnumberNavigation.Gridref10!=null && oMO.Marker.HillnumberNavigation.Gridref10.Trim() !="")
                 {
                     MapMarker oMM = new MapMarker
                     {
-                        OSMap10 = oMO.Marker.Hill.Gridref10,
+                        OSMap10 = oMO.Marker.HillnumberNavigation.Gridref10,
                         popupText = WalkingStick.MarkerObservationPopup(oMO, false)
                     };
                     lstMarkerMarkers.Add(oMM);
                     iShowMap = 1;
                 }
-                else if (oMO.Marker.Hill != null && oMO.Marker.Hill.Gridref != null && oMO.Marker.Hill.Gridref.Trim() != "")
+                else if (oMO.Marker.HillnumberNavigation != null && oMO.Marker.HillnumberNavigation.Gridref != null && oMO.Marker.HillnumberNavigation.Gridref.Trim() != "")
                 {
                     MapMarker oMM = new MapMarker
                     {
-                        OSMap10 = WalkingStick.GridrefToGridRef10(oMO.Marker.Hill.Gridref),
+                        OSMap10 = WalkingStick.GridrefToGridRef10(oMO.Marker.HillnumberNavigation.Gridref),
                         popupText = WalkingStick.MarkerObservationPopup(oMO, true)
                     };
                     lstMarkerMarkers.Add(oMM);
@@ -640,6 +651,11 @@ namespace MyMVCAppCS.Controllers
             return this.View(oWalk);
         }
 
+        /// <summary>
+        /// Edit Walk (GET)
+        /// </summary>
+        /// <param name="id"></param>
+        /// <returns></returns>
         [AcceptVerbs(HttpVerbs.Get)]
         public ActionResult Edit(int id)
         {
@@ -651,7 +667,8 @@ namespace MyMVCAppCS.Controllers
             var oWalkMarkers = this.repository.GetMarkersCreatedOnWalk(id);
 
             ViewBag.WalkTypes = new SelectList(oWalkTypes, "WalkTypeString", "WalkTypeString", oWalk.WalkType);
-            ViewBag.Associated_File_Types = new SelectList(oAssociatedFileTypes, "Walk_AssociatedFile_Type1", "Walk_AssociatedFile_Type1");
+       
+            ViewBag.Associated_File_Types = new SelectList(oAssociatedFileTypes, "WalkAssociatedFileType", "WalkAssociatedFileType");
             ViewData["Model"] = oWalk;
             ViewBag.Auxilliary_Files = oAuxilliaryFiles.AsEnumerable().ToList();
             ViewData["WalkMarkersAlreadyCreated"] = oWalkMarkers;
@@ -672,59 +689,6 @@ namespace MyMVCAppCS.Controllers
             return this.View(oWalk);
         }
 
-        // -------------------------------------------------------------------------------------
-        //  Function: Create  (GET)
-        //  URL     : /Walks/Create
-        //  Descr   : Create Walk form
-        // --------------------------------------------------------------------------------------
-        public ActionResult Create()
-        {
-            Walk oWalk = new Walk();
-            var oAssociatedFileTypes = this.repository.GetAssociatedFileTypes();
-            var oWalkTypes = this.repository.GetWalkTypes();
-
-            ViewData["WalkTypes"] = new SelectList(oWalkTypes, "WalkTypeString", "WalkTypeString");
-            ViewData["Associated_File_Types"] = new SelectList(oAssociatedFileTypes, "Walk_AssociatedFile_Type1", "Walk_AssociatedFile_Type1").ToList();
-            ViewData["Model"] = oWalk;
-
-            return this.View();
-
-        }
-
-
-        // -------------------------------------------------------------------------------------
-        //  Function: Create  (POST)
-        //  URL     : /Walks/Create
-        //  Descr   : Create Walk form
-        // --------------------------------------------------------------------------------------
-        [AcceptVerbs(HttpVerbs.Post)]
-        public ActionResult Create(Walk walk)
-        {
-            // ----This should really be done by a customised Model Binder-----------
-            Walk oWalk = new Walk();
-            WalkingStick.FillWalkFromFormVariables(ref oWalk, Request.Form);
-            int iWalkID = this.repository.AddWalk(oWalk);
-
-            // ---Add hill ascents-----------------
-            List<HillAscent> arHillAscents = WalkingStick.FillHillAscentsFromFormVariables(iWalkID, this.Request.Form);
-            repository.AddWalkSummitsVisited(arHillAscents);
-
-            // ---Add the associated files-----
-            List<Walk_AssociatedFile> arAssociatedFiles = WalkingStick.FillHillAssociatedFilesFromFormVariables(
-                iWalkID,
-                this.Request.Form,
-                this.Server.MapPath("/"));
-            repository.AddWalkAssociatedFiles(arAssociatedFiles);
-
-            // ---update any markers created by ajax call with walk id, and add any marker observations----------------
-            repository.AssociateMarkersWithWalk(Request.Form, iWalkID);
-            if ((walk.HillAscents.Count > 0))
-            {
-                return RedirectToAction("HillsByArea", new { id = oWalk.Area.Arearef.Trim(), page = 1 });
-            }
-
-            return RedirectToAction("WalksByDate", new { OrderBy = "DateDesc" });
-        }
 
 
         // -------------------------------------------------------------------------------------
@@ -739,7 +703,7 @@ namespace MyMVCAppCS.Controllers
             var oWalkTypes = this.repository.GetWalkTypes();
 
             ViewData["WalkTypes"] = new SelectList(oWalkTypes, "WalkTypeString", "WalkTypeString");
-            ViewData["Associated_File_Types"] = new SelectList(oAssociatedFileTypes, "Walk_AssociatedFile_Type1", "Walk_AssociatedFile_Type1").ToList();
+            ViewData["Associated_File_Types"] = new SelectList(oAssociatedFileTypes, "WalkAssociatedFileType", "WalkAssociatedFileType").ToList();
             ViewData["Model"] = oWalk;
 
             return this.View();
@@ -764,7 +728,6 @@ namespace MyMVCAppCS.Controllers
             List<HillAscent> arHillAscents = WalkingStick.FillHillAscentsFromFormVariables(iWalkID, this.Request.Form);
             repository.AddWalkSummitsVisited(arHillAscents);
 
-            //--Todo call ImageResizer for each source image
             //string strsourceDir = Request.Form["walkimages_sourcedir"];
             string strDestinationDir = this.Server.MapPath("~/Content/images/") + Request.Form["walkimages_destinationdir"] + "\\";
             string strImageNamePrefix = Request.Form["walkfiles_nameprefix"];
@@ -822,7 +785,7 @@ namespace MyMVCAppCS.Controllers
         public JsonResult CreateMarker(string mtitle, string mdesc, string mdate, int mhillid = 0, string mgps = "", int mwalkid = 0)
         {
 
-            var oNewMarker = new Marker { MarkerTitle = mtitle, Location_Description = mdesc };
+            var oNewMarker = new Marker { MarkerTitle = mtitle, LocationDescription = mdesc };
             try
             {
                 oNewMarker.DateLeft = DateTime.Parse((mdate + " 00:00:00"));
@@ -832,7 +795,7 @@ namespace MyMVCAppCS.Controllers
                 oNewMarker.DateLeft = DateTime.Now;
             }
 
-            oNewMarker.GPS_Reference = mgps;
+            oNewMarker.GpsReference = mgps;
             if ((mhillid != 0))
             {
                 oNewMarker.Hillnumber = (short)mhillid;
@@ -840,14 +803,14 @@ namespace MyMVCAppCS.Controllers
 
             if ((mwalkid != 0))
             {
-                oNewMarker.WalkID = mwalkid;
+                oNewMarker.WalkId = mwalkid;
             }
 
             oNewMarker.Status = "Left - Not yet found again";
             repository.CreateMarker(oNewMarker);
             // ----Have to explicitly allow GET requests otherwise there is no callback------------------------
 
-            return Json(new { markerid = oNewMarker.MarkerID }, JsonRequestBehavior.AllowGet);
+            return Json(new { markerid = oNewMarker.MarkerId }, JsonRequestBehavior.AllowGet);
         }
 
 
@@ -865,8 +828,8 @@ namespace MyMVCAppCS.Controllers
             {
                 markeroptions.Add(new AutocompleteSuggestionOption
                 {
-                    label = WalkingStick.FormatMarkerAsLine(item) + ("|" + (item.MarkerID.ToString().Trim())),
-                    value = WalkingStick.FormatMarkerAsLine(item) + ("|" + (item.MarkerID.ToString().Trim()))
+                    label = WalkingStick.FormatMarkerAsLine(item) + ("|" + (item.MarkerId.ToString().Trim())),
+                    value = WalkingStick.FormatMarkerAsLine(item) + ("|" + (item.MarkerId.ToString().Trim()))
                 });
 
             }
@@ -887,7 +850,7 @@ namespace MyMVCAppCS.Controllers
             foreach (Walk oWalk in IQWalks)
             {
                 var walkTitle = WalkingStick.FormatWalkAsLine(oWalk);
-                suggestedWalks.Add(new AutocompleteSuggestionOption { label = walkTitle, value = walkTitle + " | " + oWalk.WalkID });
+                suggestedWalks.Add(new AutocompleteSuggestionOption { label = walkTitle, value = walkTitle + " | " + oWalk.WalkId });
             }
             return Json(suggestedWalks, JsonRequestBehavior.AllowGet);
         }
@@ -919,8 +882,8 @@ namespace MyMVCAppCS.Controllers
             bool bIsInPath = System.IO.Directory.Exists(strFullPathDestDir);
             if (!bIsInPath)
             {
-                Directory.CreateDirectory(strFullPathDestDir);
-                var oRes = new { error = "The directory could not be found or does not exist in the website root - it was created" };
+            //    Directory.CreateDirectory(strFullPathDestDir);
+                var oRes = new { error = "The directory could not be found or does not exist in the website root. Did you paste in a full path rather than the relative path?" };
                 return Json(oRes, JsonRequestBehavior.AllowGet);
             }
             else
@@ -1083,24 +1046,29 @@ namespace MyMVCAppCS.Controllers
         /// <param name="term"></param>
         /// <param name="areaid"></param>
         /// <returns></returns>
-        public JsonResult HillSuggestions(string term, string areaid="")
+        public JsonResult HillSuggestions(string term, string areaid = "")
         {
             var hillsuggestions = new List<AutocompleteSuggestionOption>();
 
-            IQueryable<Hill> IQHillsAboveHeight;
+            if (string.IsNullOrWhiteSpace(term) || term.Trim().Length < 2)
+                return Json(hillsuggestions, JsonRequestBehavior.AllowGet);
 
-            IQHillsAboveHeight = this.repository.FindHillsByNameLike(term);
-           
-            foreach (Hill item in IQHillsAboveHeight)
+            var matchingHills = this.repository.FindHillsByNameLike(term)
+                                               .OrderBy(h => h.Hillname)
+                                               .Take(25)
+                                               .ToList();
+
+            foreach (Hill item in matchingHills)
             {
                 var optionlabel = WalkingStick.FormatHillSummaryAsLine(item);
                 var optionvalue = optionlabel + "|" + item.Hillnumber;
-   
-                hillsuggestions.Add(new AutocompleteSuggestionOption { label = optionlabel, value = optionvalue});
+
+                hillsuggestions.Add(new AutocompleteSuggestionOption { label = optionlabel, value = optionvalue });
             }
 
             return Json(hillsuggestions, JsonRequestBehavior.AllowGet);
         }
+
 
         /// <summary>
         /// Name: _MarkersInMapBounds
@@ -1211,6 +1179,15 @@ namespace MyMVCAppCS.Controllers
 
             // Return the markers as a JSON list object which is an array
             return Json(new { hillsinbounds = hillsInMapBounds.ToList() }, JsonRequestBehavior.AllowGet);
+        }
+
+        protected override void Dispose(bool disposing)
+        {
+            if (disposing && this.repository is IDisposable disposableRepo)
+            {
+                disposableRepo.Dispose();
+            }
+            base.Dispose(disposing);
         }
 
 

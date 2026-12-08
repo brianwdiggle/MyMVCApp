@@ -105,13 +105,13 @@
     <Compile Include="WalkSuggestion.cs" />
   </ItemGroup>
   <ItemGroup>
-    <ProjectReference Include="..\MyMVCApp.DAL\MyMVCApp.DAL.csproj">
-      <Project>{ffe8e713-2eb6-4216-ad01-2c1d3d5fc340}</Project>
-      <Name>MyMVCApp.DAL</Name>
-    </ProjectReference>
+    <None Include="packages.config" />
   </ItemGroup>
   <ItemGroup>
-    <None Include="packages.config" />
+    <ProjectReference Include="..\DALEF\MyMVCApp.DALEF.csproj">
+      <Project>{1812053d-987f-4db9-a9a9-b5972868f676}</Project>
+      <Name>MyMVCApp.DALEF</Name>
+    </ProjectReference>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
   <!-- To modify your build process, add your task inside one of the targets below and uncomment it. 

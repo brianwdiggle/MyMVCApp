@@ -1,5 +1,5 @@
 ﻿@using System.Threading
-@using MyMVCApp.DAL
+@using MyMVCApp.DALEF.Entities
 @using Newtonsoft.Json
 @model MyMVCAppCS.ViewModels.MarkerSearchViewModel
 
@@ -40,13 +40,13 @@
 
                 <tr>
                     <td>@iResultCounter.ToString(Thread.CurrentThread.CurrentCulture) </td>
-                    <td>@Html.ActionLink(marker.MarkerTitle, "Details", "Marker", new { id = marker.MarkerID }, new { dummy = 1 })</td>
+                    <td>@Html.ActionLink(marker.MarkerTitle, "Details", "Marker", new { id = marker.MarkerId }, new { dummy = 1 })</td>
                     <td>
                         @if (marker.Hillnumber != null)
                         {
-                            @Html.ActionLink(marker.Hill.Hillname, "HillDetails", "Walks", new { id = marker.Hill.Hillnumber }, new { dummy = 1 })}
+                            @Html.ActionLink(marker.HillnumberNavigation.Hillname, "HillDetails", "Walks", new { id = marker.HillnumberNavigation.Hillnumber }, new { dummy = 1 })}
                     </td>
-                    <td>@marker.GPS_Reference</td>
+                    <td>@marker.GpsReference</td>
                     <td>@marker.DateLeft.ToString("dd MMMM yyyy")</td>
                     <td>@marker.Status.ToString()</td>
                 </tr>
@@ -113,8 +113,10 @@
         </tr>
     </table>}
 
+
 <script>
 
+    // TODO this needs to be only executed after a search - not just when the form loads
     var mineasting = 9999999;
     var maxeasting = -9999999;
     var minnorthing = 9999999;

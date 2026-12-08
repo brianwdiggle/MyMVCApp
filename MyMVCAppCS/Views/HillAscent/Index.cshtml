@@ -1,4 +1,4 @@
-﻿@model MyMVCAppCS.Models.PaginatedListMVC<MyMVCApp.DAL.HillAscent>
+﻿@model MyMVCAppCS.Models.PaginatedListMVC<MyMVCApp.DALEF.Entities.HillAscent>
 
     @{ ViewBag.Title = "Browse Hill Ascents"; }
 
@@ -91,13 +91,14 @@ else
                         foreach (var item in Model)
                         {
                             itemNumber++;
-            <tr>
-                <td>@itemNumber.ToString()</td>
-                <td>@String.Format("{0:D}", item.AscentDate)</td>
-                <td>@Html.ActionLink(item.Hill.Hillname, "HillDetails", "Walks", new { id = item.Hillnumber }, new { dummy = 1 })</td>
-                <td>@item.Hill.Metres.ToString()</td>
-                <td>
-                    @Html.ActionLink(item.Walk.WalkTitle, "Details", "Walks", new { id = item.WalkID }, new { dummy = 1 })
-            </td>
-        </tr> } }
+                <tr>
+                    <td>@itemNumber.ToString()</td>
+                    <td>@String.Format("{0:D}", item.AscentDate)</td>
+                    <td>@Html.ActionLink(item.HillnumberNavigation.Hillname, "HillDetails", "Walks", new { id = item.Hillnumber }, new { dummy = 1 })</td>
+
+                    <td>@item.HillnumberNavigation.Metres.ToString()</td>
+                    <td>
+                        @Html.ActionLink(item.Walk.WalkTitle, "Details", "Walks", new { id = item.WalkId }, new { dummy = 1 })
+                    </td>
+                </tr> } }
     </table>

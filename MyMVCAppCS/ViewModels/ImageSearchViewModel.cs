@@ -1,7 +1,7 @@
 ﻿namespace MyMVCAppCS.ViewModels
 {
     using System.Collections.Generic;
-    using MyMVCApp.DAL;
+    using MyMVCApp.DALEF.Entities;
 
     public class ImageSearchViewModel
     {

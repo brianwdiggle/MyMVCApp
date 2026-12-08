@@ -1,11 +1,9 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Web;
+﻿using System.Collections.Generic;
+using MyMVCApp.DALEF.Entities;
 
 namespace MyMVCAppCS.Models
 {
-    using MyMVCApp.DAL;
+
 
     public class MarkerSearchResults
     {

@@ -1,31 +1,32 @@
-﻿@model IEnumerable<MyMVCApp.DAL.Class>
+﻿@model IEnumerable<MyMVCApp.DALEF.Entities.Class>
 
 @{ViewBag.Title = "Hill Classifications"; }
 
-    <h2>Hill Classifications</h2>
-    
-    <table class="datatable">
-        @{
-            int iCounter = 1;
+<h2>Hill Classifications</h2>
 
-            foreach (MyMVCApp.DAL.Class hillclass in Model)
+<table class="datatable">
+    @{
+        int iCounter = 1;
+
+        foreach (MyMVCApp.DALEF.Entities.Class hillclass in Model)
+        {
+            if (iCounter == 1)
             {
-                if (iCounter == 1)
-                {
-                    @:<tr>
+                @:<tr>
                 }
-                @:<td>            
-                @Html.ActionLink(hillclass.Classname, "HillsInClassification", new { id = hillclass.Classref })
+                @:<td>
+                    @Html.ActionLink(hillclass.Classname, "HillsInClassification", new { id = hillclass.Classref })
                 @:</td>
+
 
                 iCounter++;
                 if (iCounter == 5)
                 {
                     iCounter = 1;
-                    @:</tr>
-                }
+                @:</tr>
             }
         }
-    </table>
+    }
+</table>
 
 

@@ -1,22 +1,21 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Web;
 using System.Web.Mvc;
+
+using MyMVCApp.DALEF.Interfaces;
+using MyMVCApp.DALEF.Repositories;
+using MyMVCApp.DALEF.Entities;
 
 namespace MyMVCAppCS.Controllers
 {
-    using MyMVCApp.DAL;
-
-    using MyMVCAppCS.Models;
-
     public class ProgressController : Controller
     {
         private IWalkingRepository repository;
 
         public ProgressController()
         {
-            this.repository = new SqlWalkingRepository(SessionSingleton.Current.ConnectionString);
+            this.repository = new EfWalkingRepository(SessionSingleton.Current.ConnectionString);
         }
 
         /// <summary>
@@ -35,6 +34,15 @@ namespace MyMVCAppCS.Controllers
             List<MyProgress> oProgress = this.repository.GetMyProgressByClassType(classTypeChar);
             ViewData["oProgress"] = oProgress;
             return View();
+        }
+
+        protected override void Dispose(bool disposing)
+        {
+            if (disposing && this.repository is IDisposable disposableRepo)
+            {
+                disposableRepo.Dispose();
+            }
+            base.Dispose(disposing);
         }
 
     }

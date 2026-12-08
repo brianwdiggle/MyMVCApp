@@ -1,12 +1,8 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Web;
+﻿using System.Collections.Generic;
+using System.Text;
 
 namespace MyMVCAppCS.Models
 {
-    using System.Text;
-
     public class WalkSearchSummary : ISearchSummary
     {
         public string SummariseRequestedSearch(List<SearchTerm> searchTerms)

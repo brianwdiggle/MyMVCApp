@@ -1,14 +1,15 @@
 ﻿using System.Linq;
+using MyMVCApp.DALEF.Entities;
+using MyMVCApp.DALEF.Interfaces;
+using MyMVCApp.DALEF.Repositories;
+using MyMVCApp.DALEF;
 using System.Web.Mvc;
-using System.Web;
 
 namespace MyMVCAppCS.Controllers
 {
+    using MyMVCAppCS.Models;
     using System;
     using System.Collections.Generic;
-    using MyMVCApp.DAL;
-
-    using MyMVCAppCS.Models;
 
     public class MarkerController : Controller
     {
@@ -20,7 +21,7 @@ namespace MyMVCAppCS.Controllers
 
         public MarkerController()
         {
-            this.repository = new SqlWalkingRepository(SessionSingleton.Current.ConnectionString);
+            this.repository = new EfWalkingRepository(SessionSingleton.Current.ConnectionString);
         }
 
         //
@@ -75,13 +76,13 @@ namespace MyMVCAppCS.Controllers
             }
             else if ((orderBy == "WalkAreaAsc"))
             {
-                iqMarkers = repository.FindAllMarkers().OrderBy(marker => marker.Walk.Area.Areaname).ThenBy(marker => marker.DateLeft);
+                iqMarkers = repository.FindAllMarkers().OrderBy(marker => marker.Walk.WalkAreaNameNavigation.Areaname).ThenBy(marker => marker.DateLeft);
                 ViewData["OrderBy"] = "WalkArea";
                 ViewData["OrderAscDesc"] = "Asc";
             }
             else if ((orderBy == "WalkAreaDesc"))
             {
-                iqMarkers = repository.FindAllMarkers().OrderByDescending(marker => marker.Walk.Area.Areaname).ThenByDescending(marker => marker.DateLeft);
+                iqMarkers = repository.FindAllMarkers().OrderByDescending(marker => marker.Walk.WalkAreaNameNavigation.Areaname).ThenByDescending(marker => marker.DateLeft);
                 ViewData["OrderBy"] = "WalkArea";
                 ViewData["OrderAscDesc"] = "Desc";
             }
@@ -98,11 +99,11 @@ namespace MyMVCAppCS.Controllers
             List<MapMarker> lstMarkerMarkers = new List<MapMarker>();
             foreach (Marker oMarker in iqPaginatedMarkers)
             {
-                if (oMarker.GPS_Reference.Trim() != "")
+                if (oMarker.GpsReference.Trim() != "")
                 {
                     MapMarker oMM = new MapMarker
                     {
-                        OSMap10 = oMarker.GPS_Reference,
+                        OSMap10 = oMarker.GpsReference,
                         popupText = WalkingStick.MarkerPopup(oMarker, HttpContext.Request.ApplicationPath)
                     };
                     lstMarkerMarkers.Add(oMM);
@@ -156,24 +157,24 @@ namespace MyMVCAppCS.Controllers
 
             var oMarker = this.repository.GetMarkerDetails(markerId);
 
-            if (oMarker.GPS_Reference.Trim() != "")
+            if (oMarker.GpsReference.Trim() != "")
             {
                 MapMarker oMM = new MapMarker
                 {
-                    OSMap10 = oMarker.GPS_Reference,
+                    OSMap10 = oMarker.GpsReference,
                     popupText = WalkingStick.MarkerPopup(oMarker, Request.Url.GetLeftPart(System.UriPartial.Authority))
                 };
                 lstMarkerMarkers.Add(oMM);
                 iShowMap = 1;
             }
-            else if (oMarker.Hill != null && (oMarker.Hill.Gridref10 != "" || oMarker.Hill.Gridref != ""))
+            else if (oMarker.HillnumberNavigation != null && (oMarker.HillnumberNavigation.Gridref10 != "" || oMarker.HillnumberNavigation.Gridref != ""))
             {
                 MapMarker oMM = new MapMarker
                 {
-                    OSMap10 = WalkingStick.FivePacesEastFromSummit(oMarker.Hill),
+                    OSMap10 = WalkingStick.FivePacesEastFromSummit(oMarker.HillnumberNavigation),
                     popupText = WalkingStick.MarkerPopup(oMarker, Request.Url.GetLeftPart(System.UriPartial.Authority)),
-                    latitude = (double)oMarker.Hill.Latitude,
-                    longtitude = (double)oMarker.Hill.Longitude
+                    latitude = (double)oMarker.HillnumberNavigation.Latitude,
+                    longtitude = (double)oMarker.HillnumberNavigation.Longitude
                 };
                 lstMarkerMarkers.Add(oMM);
                 iShowMap = 1;
@@ -240,6 +241,11 @@ namespace MyMVCAppCS.Controllers
         [HttpPost]
         public ActionResult Edit(int id, FormCollection formCollection)
         {
+            if (formCollection == null)
+            {
+                return RedirectToAction("Index");
+            }
+
             try
             {
                 Marker oMarker = this.repository.GetMarkerDetails(id);
@@ -251,6 +257,15 @@ namespace MyMVCAppCS.Controllers
             {
                 return this.View();
             }
+        }
+
+        protected override void Dispose(bool disposing)
+        {
+            if (disposing && this.repository is IDisposable disposableRepo)
+            {
+                disposableRepo.Dispose();
+            }
+            base.Dispose(disposing);
         }
 
     }

@@ -1,5 +1,5 @@
 ﻿@using System.Threading
-@using MyMVCApp.DAL
+@using MyMVCApp.DALEF.Entities
 @using MyMVCApp.Model
 
 @{
@@ -34,31 +34,34 @@
         </tr>
         <tr>
             <td class="column1">First ascent:</td>
-            <td class="column2">@if (@Model.FirstClimbedDate != null) {
-                @Model.FirstClimbedDate.ToString("dd MMMM yyyy");
-            }</td>
-            <td class="column3">Number of ascents: </td>
-            <td class="column4">@Model.NumberOfAscents</td>
-        </tr>
-        <tr>
-            <td class="column1">Grid reference:</td>
-            <td class="column2">@Model.Gridref10</td>
-            <td class="column3">Section:</td>
-            <td class="column4">@Model._Section</td>
-        </tr>
-        <tr>
-            <td class="column1">Feature:</td>
-            <td class="column2">@Model.Feature</td>
-            <td class="column3">Drop:</td>
-            <td class="column4">@Model.Drop</td>
-        </tr>
-        <tr>
-            <td class="column1">Classes:</td>
-            <td class="column2">@Model.Classification</td>
-            <td class="column3">EPSG:27000 coords:</td>
-            <td class="column4">@Model.Xcoord , @Model.Ycoord</td>
-        </tr>
-    </table>
+            <td class="column2">
+                @if (@Model.FirstClimbedDate != null)
+                {
+                    @Model.FirstClimbedDate.ToString("dd MMMM yyyy");
+                }
+        </td>
+        <td class="column3">Number of ascents: </td>
+        <td class="column4">@Model.NumberOfAscents</td>
+    </tr>
+    <tr>
+        <td class="column1">Grid reference:</td>
+        <td class="column2">@Model.Gridref10</td>
+        <td class="column3">Section:</td>
+        <td class="column4">@Model.Section</td>
+    </tr>
+    <tr>
+        <td class="column1">Feature:</td>
+        <td class="column2">@Model.Feature</td>
+        <td class="column3">Drop:</td>
+        <td class="column4">@Model.Drop</td>
+    </tr>
+    <tr>
+        <td class="column1">Classes:</td>
+        <td class="column2">@Model.Classification</td>
+        <td class="column3">EPSG:27000 coords:</td>
+        <td class="column4">@Model.Xcoord , @Model.Ycoord</td>
+    </tr>
+</table>
 </div>
 @if (ViewData["ShowMap"].Equals(1))
 {
@@ -88,8 +91,8 @@ else
                 <tr>
                     <td>@iAscentCounter.ToString(Thread.CurrentThread.CurrentCulture)</td>
                     <td>@Html.Encode(String.Format("{0:D}", oAscent.AscentDate))</td>
-                    <td><a href="~/Walks/Details/@oAscent.Walk.WalkID">@oAscent.Walk.WalkTitle</a></td>
-                    <td><a href="~/Walks/Details/@oAscent.Walk.WalkID">@oAscent.Walk.WalkSummary</a></td>
+                    <td><a href="~/Walks/Details/@oAscent.Walk.WalkId">@oAscent.Walk.WalkTitle</a></td>
+                    <td><a href="~/Walks/Details/@oAscent.Walk.WalkId">@oAscent.Walk.WalkSummary</a></td>
                 </tr>
                 iAscentCounter = iAscentCounter + 1;
             }

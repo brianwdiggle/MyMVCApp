@@ -1,4 +1,4 @@
-﻿@model MyMVCApp.DAL.Marker
+﻿@model MyMVCApp.DALEF.Entities.Marker
 
 @{ViewBag.Title = "Create Marker"; }
 
@@ -84,19 +84,19 @@
         </div>
 
         <div class="editor-label">
-            @Html.LabelFor(marker => marker.GPS_Reference)
+            @Html.LabelFor(marker => marker.GpsReference)
         </div>
         <div class="editor-field">
-            @Html.TextBoxFor(marker => marker.GPS_Reference)
-            @Html.ValidationMessageFor(marker => marker.GPS_Reference)
+            @Html.TextBoxFor(marker => marker.GpsReference)
+            @Html.ValidationMessageFor(marker => marker.GpsReference)
         </div>
 
         <div class="editor-label">
-            @Html.LabelFor(marker => marker.Location_Description)
+            @Html.LabelFor(marker => marker.LocationDescription)
         </div>
         <div class="editor-field">
-            @Html.TextAreaFor(marker => marker.Location_Description, 5, 80, new {id = "createwalkform"})
-            @Html.ValidationMessageFor(marker =>marker.Location_Description)
+            @Html.TextAreaFor(marker => marker.LocationDescription, 5, 80, new {id = "createwalkform"})
+            @Html.ValidationMessageFor(marker =>marker.LocationDescription)
         </div>
 
         <div class="editor-label">

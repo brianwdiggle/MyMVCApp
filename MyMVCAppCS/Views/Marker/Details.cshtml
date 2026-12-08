@@ -1,6 +1,6 @@
 ﻿@using MyMVCApp.Model
 @using Newtonsoft.Json
-@model MyMVCApp.DAL.Marker
+@model MyMVCApp.DALEF.Entities.Marker
 
 @{ViewBag.Title = "Marker: " + Model.MarkerTitle; }
 
@@ -23,18 +23,18 @@
     <tr>
         <td>Left on Hill</td>
         <td>
-            @if (Model.Hill != null)
+            @if (Model.HillnumberNavigation != null)
             {
-                @Html.ActionLink(Model.Hill.Hillname, "HillDetails", "Walks", new { id = Model.Hillnumber }, null)
+                @Html.ActionLink(Model.HillnumberNavigation.Hillname, "HillDetails", "Walks", new { id = Model.Hillnumber }, null)
             }
         </td>
     </tr>
     <tr>
         <td>Left on walk</td>
         <td>
-            @if (Model.WalkID != null)
+            @if (Model.WalkId != null)
             {
-                @Html.ActionLink(Model.Walk.WalkTitle, "Details", "Walks", new { id = Model.WalkID }, null) }
+                @Html.ActionLink(Model.Walk.WalkTitle, "Details", "Walks", new { id = Model.WalkId }, null) }
             else
             {
                 @: No walk associated with marker
@@ -43,7 +43,7 @@
     </tr>
     <tr>
         <td>OS Grid Reference</td>
-        <td>@Model.GPS_Reference</td>
+        <td>@Model.GpsReference</td>
     </tr>
     <tr>
         <td>Date Left</td>
@@ -52,7 +52,7 @@
 
     <tr>
         <td>Description</td>
-        <td>@Html.Raw(Model.Location_Description.Replace(Environment.NewLine, "<br />"))</td>
+        <td>@Html.Raw(Model.LocationDescription.Replace(Environment.NewLine, "<br />"))</td>
     </tr>
 </table>
 
@@ -70,7 +70,7 @@
         <th>Walk</th>
         <th>Description</th>
     </tr>
-    @foreach (MyMVCApp.DAL.Marker_Observation oMarkerObs in Model.Marker_Observations)
+    @foreach (MyMVCApp.DALEF.Entities.Marker_Observation oMarkerObs in Model.Marker_Observation)
     {
         <tr>
             <td>@String.Format("{0:D}", oMarkerObs.DateOfObservation)</td>
@@ -84,7 +84,7 @@
                     @: Not yet re-found
                 }
             </td>
-            <td>@Html.ActionLink(oMarkerObs.Walk.WalkTitle, "Details", "Walks", new { id = oMarkerObs.WalkID }, null)</td>
+            <td>@Html.ActionLink(oMarkerObs.Walk.WalkTitle, "Details", "Walks", new { id = oMarkerObs.WalkId }, null)</td>
             <td>@oMarkerObs.ObservationText</td>
         </tr>
 }
@@ -97,16 +97,16 @@
 }
 else
 {
-    foreach (MyMVCApp.DAL.Walk_AssociatedFile oAssocFile in Model.Walk_AssociatedFiles)
+    foreach (MyMVCApp.DALEF.Entities.Walk_AssociatedFile oAssocFile in Model.Walk_AssociatedFiles)
     {
 
         <div class="walkdetails">
-            <div><img src="~/@oAssocFile.Walk_AssociatedFile_Name" alt="@oAssocFile.Walk_AssociatedFile_Caption" class="walkimage" /></div>
-            <div class="imagecaption"><em>@oAssocFile.Walk_AssociatedFile_Caption</em><br />&nbsp;</div>
+            <div><img src="~/@oAssocFile.WalkAssociatedFileName" alt="@oAssocFile.WalkAssociatedFileCaption" class="walkimage" /></div>
+            <div class="imagecaption"><em>@oAssocFile.WalkAssociatedFileCaption</em><br />&nbsp;</div>
         </div>}
 }
 <p>
-    @Html.ActionLink("Edit", "Edit", new { id = Model.MarkerID }) |
+    @Html.ActionLink("Edit", "Edit", new { id = Model.MarkerId }) |
     @Html.ActionLink("Back to List", "Index")
 </p>
 

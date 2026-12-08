@@ -1,5 +1,5 @@
 ﻿
-@using MyMVCApp.DAL;
+@using MyMVCApp.DALEF.Entities;
 
 @{
     ViewBag.Title = "Pilgrims Progress";
@@ -39,8 +39,8 @@
         }
 
         <tr>
-            <td>@Html.Raw(WalkingStick.HillClassToLink(oClassProgress.ClassRef, oClassProgress.ClassRef, VirtualPathUtility.ToAbsolute("~/")))</td>
-            <td>@Html.Raw(WalkingStick.HillClassToLink(oClassProgress.ClassRef, oClassProgress.ClassName, VirtualPathUtility.ToAbsolute("~/")))</td> 
+            <td>@Html.Raw(MyMVCApp.DALEF.WalkingStick.HillClassToLink(oClassProgress.ClassRef, oClassProgress.ClassRef, VirtualPathUtility.ToAbsolute("~/")))</td>
+            <td>@Html.Raw(MyMVCApp.DALEF.WalkingStick.HillClassToLink(oClassProgress.ClassRef, oClassProgress.ClassName, VirtualPathUtility.ToAbsolute("~/")))</td> 
             <td>@oClassProgress.NumberClimbed.ToString()</td> 
             <td>@oClassProgress.TotalHills.ToString()</td>
             <td>@String.Format("{0:F}", dPercentComplete)</td> 

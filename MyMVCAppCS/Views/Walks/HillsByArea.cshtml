@@ -1,7 +1,7 @@
-﻿@using MyMVCApp.DAL
+﻿@using MyMVCApp.DALEF.Entities
 @using Newtonsoft.Json
 
-@model MyMVCAppCS.Models.PaginatedListMVC<MyMVCApp.DAL.Hill>
+@model MyMVCAppCS.Models.PaginatedListMVC<MyMVCApp.DALEF.Entities.Hill>
     @{ ViewBag.Title = "Hills in " + ViewData["AreaName"]; }
 
     @section ViewSpecificHead
@@ -82,12 +82,12 @@
             foreach (Hill item in Model)
             {
 
-                <tr style="background-color: @WalkingStick.NumberOfAscentsAsColour(item.NumberOfAscents)">
+                <tr style="background-color: @MyMVCApp.DALEF.WalkingStick.NumberOfAscentsAsColour(item.NumberOfAscents)">
                     <td>
                         @Html.ActionLink(item.Hillname, "HillDetails", new { id = item.Hillnumber })
                     </td>
                     <td>
-                        @Html.Raw(WalkingStick.HillClassesToLinks(item.Classification, VirtualPathUtility.ToAbsolute("~/")))
+                        @Html.Raw(MyMVCApp.DALEF.WalkingStick.HillClassesToLinks(item.Classification, VirtualPathUtility.ToAbsolute("~/")))
                     </td>
                     <td>
                         @Html.Encode(String.Format("{0:#}", item.Metres))

@@ -1,12 +1,9 @@
 ﻿using System;
 using System.Collections.Generic;
-using System.Linq;
-using System.Web;
+using System.Collections.Specialized;
 
 namespace MyMVCAppCS.Models
 {
-    using System.Collections.Specialized;
-
     public class WalkSearchFormParser : ISearchFormParser
     {
 

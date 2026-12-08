@@ -4,12 +4,15 @@ using System.Web.Mvc;
 
 namespace MyMVCAppCS.Controllers
 {
-    using System.Web;
-
-    using MyMVCApp.DAL;
-
+    using MyMVCApp.DALEF;
+    //using MyMVCApp.DAL;
+    using MyMVCApp.DALEF.Entities;
+    using MyMVCApp.DALEF.Interfaces;
+    using MyMVCApp.DALEF.Repositories;
     using MyMVCAppCS.Models;
     using MyMVCAppCS.ViewModels;
+    using System;
+    using System.Web;
 
     public class SearchController : Controller
     {
@@ -20,7 +23,7 @@ namespace MyMVCAppCS.Controllers
 
         public SearchController()
         {
-            this.repository = new SqlWalkingRepository(SessionSingleton.Current.ConnectionString);
+            this.repository = new EfWalkingRepository(SessionSingleton.Current.ConnectionString);
         }
 
         public ActionResult Index()
@@ -129,20 +132,20 @@ namespace MyMVCAppCS.Controllers
             List<MapMarker> lstMarkerMarkers = new List<MapMarker>();
             foreach (Marker oMarker in searchViewModel.MarkersFound)
             {
-                if (oMarker.GPS_Reference.Trim() != "")
+                if (oMarker.GpsReference.Trim() != "")
                 {
                     MapMarker oMM = new MapMarker
                     {
-                        OSMap10 = oMarker.GPS_Reference,
+                        OSMap10 = oMarker.GpsReference,
                         popupText = WalkingStick.MarkerPopup(oMarker, Request.Url.GetLeftPart(System.UriPartial.Authority))
                     };
                     lstMarkerMarkers.Add(oMM);
                     iShowMap = 1;
-                }else if (oMarker.Hill !=null && (oMarker.Hill.Gridref10 !="" || oMarker.Hill.Gridref !=""))
+                }else if (oMarker.HillnumberNavigation !=null && (oMarker.HillnumberNavigation.Gridref10 !="" || oMarker.HillnumberNavigation.Gridref !=""))
                 {
                     MapMarker oMM = new MapMarker
                     {
-                        OSMap10 = WalkingStick.FivePacesEastFromSummit(oMarker.Hill),
+                        OSMap10 = WalkingStick.FivePacesEastFromSummit(oMarker.HillnumberNavigation),
                         popupText = WalkingStick.MarkerPopup(oMarker, Request.Url.GetLeftPart(System.UriPartial.Authority))
                     };
                     lstMarkerMarkers.Add(oMM);
@@ -237,6 +240,15 @@ namespace MyMVCAppCS.Controllers
         public ActionResult AscentSearch()
         {
             return this.View();
+        }
+
+        protected override void Dispose(bool disposing)
+        {
+            if (disposing && this.repository is IDisposable disposableRepo)
+            {
+                disposableRepo.Dispose();
+            }
+            base.Dispose(disposing);
         }
     }
 }

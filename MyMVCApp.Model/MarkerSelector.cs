@@ -1,11 +1,11 @@
-﻿using System;
+﻿
 using System.Collections.Generic;
 using System.Linq;
-using System.Web;
+using MyMVCApp.DALEF.Entities;
 
 namespace MyMVCAppCS.Models
 {
-    using MyMVCApp.DAL;
+
     //todo: refactor to use factory with class for each search type
     public class MarkerSelector
     {
@@ -16,15 +16,15 @@ namespace MyMVCAppCS.Models
             switch (searchTerm.SearchType)
             {
                 case SearchTermSelection.Description:
-                    selectedMarkers = sourceMarkers.FindAll(marker => marker.Location_Description.ToLower().StartsWith(searchTerm.StringVals[0] + " ") ||
-                                        marker.Location_Description.ToLower().EndsWith(" " + searchTerm.StringVals[0]) ||
-                                        marker.Location_Description.ToLower().Contains(" " + searchTerm.StringVals[0] + " "));
+                    selectedMarkers = sourceMarkers.FindAll(marker => marker.LocationDescription.ToLower().StartsWith(searchTerm.StringVals[0] + " ") ||
+                                        marker.LocationDescription.ToLower().EndsWith(" " + searchTerm.StringVals[0]) ||
+                                        marker.LocationDescription.ToLower().Contains(" " + searchTerm.StringVals[0] + " "));
 
                     for (int iSearchWord = 1; iSearchWord < searchTerm.StringVals.Length; iSearchWord++)
                     {
-                        List<Marker> additionalSearchTermMarkers = sourceMarkers.FindAll(marker => marker.Location_Description.ToLower().StartsWith(searchTerm.StringVals[iSearchWord] + " ") ||
-                                         marker.Location_Description.ToLower().EndsWith(" " + searchTerm.StringVals[iSearchWord]) ||
-                                         marker.Location_Description.ToLower().Contains(" " + searchTerm.StringVals[iSearchWord] + " "));
+                        List<Marker> additionalSearchTermMarkers = sourceMarkers.FindAll(marker => marker.LocationDescription.ToLower().StartsWith(searchTerm.StringVals[iSearchWord] + " ") ||
+                                         marker.LocationDescription.ToLower().EndsWith(" " + searchTerm.StringVals[iSearchWord]) ||
+                                         marker.LocationDescription.ToLower().Contains(" " + searchTerm.StringVals[iSearchWord] + " "));
 
                         selectedMarkers = selectedMarkers.Intersect(additionalSearchTermMarkers).ToList();
                     }

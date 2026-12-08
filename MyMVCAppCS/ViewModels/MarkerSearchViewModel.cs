@@ -4,7 +4,7 @@
     using System.Web.Mvc;
     using System.Linq;
 
-    using MyMVCApp.DAL;
+    using MyMVCApp.DALEF.Entities;
 
     public class MarkerSearchViewModel
     {

@@ -1,6 +1,6 @@
 ﻿@using System.Collections
-@using MyMVCApp.DAL
-@model MyMVCApp.DAL.Marker
+@using MyMVCApp.DALEF.Entities
+@model MyMVCApp.DALEF.Entities.Marker
 
 @{ViewBag.Title = "Edit Marker"; }
 
@@ -44,7 +44,7 @@
             minLength: 2,
             select: function (event, ui) {
                 var walkid = extractid(ui.item.value);
-                $("#WalkID").val(walkid);
+                $("#WalkId").val(walkid);
             }
         });
 
@@ -95,7 +95,7 @@
        @Html.ValidationSummary(true)
         <fieldset>
             <div class="editor-field">
-                @Html.HiddenFor(marker => marker.MarkerID)
+                @Html.HiddenFor(marker => marker.MarkerId)
             </div>&nbsp;
             
             <div class="editor-label">
@@ -111,29 +111,29 @@
             </div>
             <div class="editor-field">
                 @Html.HiddenFor(marker => marker.Hillnumber)
-                <input type="text" name="LeftOnHillName" id="LeftOnHillName" size="80" value="@MyMVCApp.DAL.WalkingStick.FormatHillSummaryAsLine(Model.Hill)" />
+                <input type="text" name="LeftOnHillName" id="LeftOnHillName" size="80" value="@MyMVCApp.DALEF.WalkingStick.FormatHillSummaryAsLine(Model.HillnumberNavigation)" />
             </div>&nbsp;
             
             <div class="editor-label">
-                <strong>@Html.LabelFor(marker => marker.GPS_Reference)</strong>
+                <strong>@Html.LabelFor(marker => marker.GpsReference)</strong>
             </div>
             <div class="editor-field">
-                @Html.TextBoxFor(marker => marker.GPS_Reference)
+                @Html.TextBoxFor(marker => marker.GpsReference)
             </div>&nbsp;
             
             <div class="editor-label">
                 <strong>Description</strong>
             </div>
             <div class="editor-field">
-                @Html.TextAreaFor(marker => marker.Location_Description, 8, 90, new { dummy = 0})
+                @Html.TextAreaFor(marker => marker.LocationDescription, 8, 90, new { dummy = 0})
             </div>&nbsp;
             
             <div class="editor-label">
                 <strong>Left on Walk</strong>
             </div>
             <div class="editor-field">
-                @Html.HiddenFor(marker => marker.WalkID)
-                <input type="text" name="MarkerLeftOnWalkName" id="MarkerLeftOnWalkName" value="@MyMVCApp.DAL.WalkingStick.FormatWalkAsLine(Model.Walk)"size="80"/>
+                @Html.HiddenFor(marker => marker.WalkId)
+                <input type="text" name="MarkerLeftOnWalkName" id="MarkerLeftOnWalkName" value="@MyMVCApp.DALEF.WalkingStick.FormatWalkAsLine(Model.Walk)"size="80"/>
             </div>&nbsp;
             
             <div class="editor-label">
@@ -152,12 +152,12 @@
                 @{
                     foreach (Marker_Status oStatus in (IEnumerable)this.ViewData["Marker_Status"])
                     {
-                        <option value="@oStatus.Marker_Status1" @{
-                                                                    if (oStatus.Marker_Status1.Equals(Model.Status))
+                        <option value="@oStatus.MarkerStatus1" @{
+                                                                    if (oStatus.MarkerStatus1.Equals(Model.Status))
                                                                     {
                                                                        @: selected
                                                                     }
-                                                                } > @oStatus.Marker_Status1</option>
+                                                                } > @oStatus.MarkerStatus1</option>
                     }
                 }
                 </select>

@@ -1,11 +1,9 @@
-﻿using System;
+﻿
 using System.Collections.Generic;
-using System.Linq;
-using System.Web;
 
 namespace MyMVCAppCS.Models
 {
-    using MyMVCApp.DAL;
+   using MyMVCApp.DALEF.Entities;
 
     public class ImageSearchResults
     {

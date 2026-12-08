@@ -5,7 +5,7 @@ namespace MyMVCAppCS.ViewModels
     using System.ComponentModel.DataAnnotations;
     using System.Web.Mvc;
 
-    using MyMVCApp.DAL;
+    using MyMVCApp.DALEF;
     using MyMVCApp.Model;
 
     public class ConfigViewModel

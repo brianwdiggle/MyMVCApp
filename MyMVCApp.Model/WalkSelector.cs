@@ -1,11 +1,12 @@
 ﻿using System;
 using System.Collections.Generic;
 using System.Linq;
+using MyMVCApp.DALEF.Entities;
 using System.Web;
 
 namespace MyMVCAppCS.Models
 {
-    using MyMVCApp.DAL;
+ 
     //todo: refactor to use factory with class for each search type
     public class WalkSelector
     {
@@ -18,8 +19,8 @@ namespace MyMVCAppCS.Models
                 case SearchTermSelection.HillAscended:
                     selectedWalks = (from walk in sourceWalks
                                      where
-                                         walk.HillAscents.Any(
-                                             ascent => ascent.Hill.Hillname.Contains(searchTerm.StringVals[0]))
+                                         walk.HillAscent.Any(
+                                             ascent => ascent.HillnumberNavigation.Hillname.Contains(searchTerm.StringVals[0]))
                                      select walk).ToList();
                     break;
                 case SearchTermSelection.Description:
@@ -40,9 +41,9 @@ namespace MyMVCAppCS.Models
                     selectedWalks = (from walk in sourceWalks
                                      where
                                         walk.Walk_AssociatedFiles.Any(
-                                            was => was.Walk_AssociatedFile_Caption != null && (was.Walk_AssociatedFile_Caption.ToLower().Contains(" " + searchTerm.StringVals[0] + " ") ||
-                                                                                               was.Walk_AssociatedFile_Caption.ToLower().StartsWith(searchTerm.StringVals[0]) ||
-                                                                                               was.Walk_AssociatedFile_Caption.ToLower().EndsWith(searchTerm.StringVals[0])))
+                                            was => was.WalkAssociatedFileCaption != null && (was.WalkAssociatedFileCaption.ToLower().Contains(" " + searchTerm.StringVals[0] + " ") ||
+                                                                                               was.WalkAssociatedFileCaption.ToLower().StartsWith(searchTerm.StringVals[0]) ||
+                                                                                               was.WalkAssociatedFileCaption.ToLower().EndsWith(searchTerm.StringVals[0])))
                                     select walk).ToList();
 
                     for (int iSearchWord = 1; iSearchWord < searchTerm.StringVals.Length; iSearchWord++)
@@ -50,9 +51,9 @@ namespace MyMVCAppCS.Models
                         List<Walk> additionalSearchTermWalks = (from walk in sourceWalks
                                                                 where
                                                                    walk.Walk_AssociatedFiles.Any(
-                                                                       was => was.Walk_AssociatedFile_Caption != null && (was.Walk_AssociatedFile_Caption.ToLower().Contains(" " + searchTerm.StringVals[iSearchWord] + " ") ||
-                                                                                                                          was.Walk_AssociatedFile_Caption.ToLower().StartsWith(searchTerm.StringVals[iSearchWord]) ||
-                                                                                                                          was.Walk_AssociatedFile_Caption.ToLower().EndsWith(searchTerm.StringVals[iSearchWord])))
+                                                                       was => was.WalkAssociatedFileCaption != null && (was.WalkAssociatedFileCaption.ToLower().Contains(" " + searchTerm.StringVals[iSearchWord] + " ") ||
+                                                                                                                          was.WalkAssociatedFileCaption.ToLower().StartsWith(searchTerm.StringVals[iSearchWord]) ||
+                                                                                                                          was.WalkAssociatedFileCaption.ToLower().EndsWith(searchTerm.StringVals[iSearchWord])))
                                                                 select walk).ToList();
                         selectedWalks = selectedWalks.Intersect(additionalSearchTermWalks).ToList();
                     }

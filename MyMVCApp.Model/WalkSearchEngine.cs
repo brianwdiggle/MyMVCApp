@@ -1,11 +1,10 @@
 ﻿
+using System.Collections.Specialized;
+using System.Collections.Generic;
+using MyMVCApp.DALEF.Entities;
 
 namespace MyMVCAppCS.Models
 {
-    using System.Collections.Specialized;
-    using System.Collections.Generic;
-
-    using MyMVCApp.DAL;
 
     public class WalkSearchEngine
     {

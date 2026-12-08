@@ -1,7 +1,8 @@
-﻿@model MyMVCApp.DAL.Walk
+﻿@model MyMVCApp.DALEF.Entities.Walk
 @using System.Threading
-@using MyMVCApp.DAL
+@using MyMVCApp.DALEF.Entities
 @using MyMVCApp.Model
+@using System.Linq
 
 @{ ViewBag.Title = "Edit " + Model.WalkTitle;}
 
@@ -52,7 +53,7 @@
 
     </div>
     <div class="editor-field">
-        @Html.TextBoxFor(walk => walk.WalkAreaName, new { size = 80 }) @Html.Hidden("WalkAreaID", Model.Area.Arearef)
+        @Html.TextBoxFor(walk => walk.WalkAreaName, new { size = 80 }) @Html.Hidden("WalkAreaId", Model.WalkAreaNameNavigation.Arearef)
     </div>&nbsp;
     <div>
         @Html.LabelFor(walk => walk.WalkSummary)
@@ -73,15 +74,16 @@
 
     <div><strong>@Html.Label("Summits Visited")</strong></div>
 
-    @for (int iHillAscentsCounter = 1; iHillAscentsCounter <= Model.HillAscents.Count; iHillAscentsCounter++)
+    @for (int iHillAscentsCounter = 1; iHillAscentsCounter <= Model.HillAscent.Count; iHillAscentsCounter++)
     {
         <div class="editor-field" id="DivVisitedSummit@(iHillAscentsCounter.ToString(Thread.CurrentThread.CurrentCulture))">
-            @Html.TextBox("VisitedSummit" + iHillAscentsCounter, WalkingStick.FormatHillSummaryAsLine(Model.HillAscents[iHillAscentsCounter - 1].Hill) + " ", new { size = 80 })
-            @Html.Hidden("VisitedSummit" + iHillAscentsCounter + "HillID", Model.HillAscents[iHillAscentsCounter - 1].Hillnumber.ToString(Thread.CurrentThread.CurrentCulture))
+            @Html.TextBox("VisitedSummit" + iHillAscentsCounter, MyMVCApp.DALEF.WalkingStick.FormatHillSummaryAsLine(Model.HillAscent.ElementAt(iHillAscentsCounter - 1).HillnumberNavigation) + " ", new { size = 80 })
+            @Html.Hidden("VisitedSummit" + iHillAscentsCounter + "HillID", Model.HillAscent.ElementAt(iHillAscentsCounter - 1).Hillnumber.ToString(Thread.CurrentThread.CurrentCulture))
+
         </div>
     }
 
-    @for (int iHillVisitedCounter = Model.HillAscents.Count + 1; iHillVisitedCounter <= 15; iHillVisitedCounter++)
+    @for (int iHillVisitedCounter = Model.HillAscent.Count + 1; iHillVisitedCounter <= 15; iHillVisitedCounter++)
     {
         <div class="editor-field" id="DivVisitedSummit@(iHillVisitedCounter.ToString(Thread.CurrentThread.CurrentCulture))">
             @Html.TextBox("VisitedSummit" + iHillVisitedCounter, "", new { size = 80 }) @Html.Hidden("VisitedSummit" + iHillVisitedCounter + "HillID")
@@ -107,8 +109,8 @@
                     {
                         <tr>
                             <td>@oWalkMarker.MarkerTitle</td>
-                            <td>@oWalkMarker.GPS_Reference</td>
-                            <td>@oWalkMarker.Location_Description.Replace(Environment.NewLine, "<br />")</td>
+                            <td>@oWalkMarker.GpsReference</td>
+                            <td>@oWalkMarker.LocationDescription.Replace(Environment.NewLine, "<br />")</td>
                         </tr>
                     }
                 </table>
@@ -149,7 +151,7 @@
         @{
 
             int iExistingImageCount = 1;
-            foreach (Walk_AssociatedFile oWalkImage in Model.Walk_AssociatedFiles.Where(af => af.Walk_AssociatedFile_Type.Equals("Image")))
+            foreach (Walk_AssociatedFile oWalkImage in Model.Walk_AssociatedFiles.Where(af => af.WalkAssociatedFileType.Equals("Image")))
             {
                 if (iExistingImageCount == 1)
                 {
@@ -158,14 +160,14 @@
                 }
 
                 <div class="editwalkdetailsimage">
-                    <div><img src="~/@oWalkImage.Walk_AssociatedFile_Name" class="walkimage" alt="existing image" /></div>
+                    <div><img src="~/@oWalkImage.WalkAssociatedFileName" class="walkimage" alt="existing image" /></div>
                     Delete? <input type="checkbox" id="deletexistingimage@(iExistingImageCount.ToString(Thread.CurrentThread.CurrentCulture))" name="deletexistingimage@(iExistingImageCount.ToString(Thread.CurrentThread.CurrentCulture))" /><br />
-                    <input type="text" name="existingimagecaption@(iExistingImageCount.ToString(Thread.CurrentThread.CurrentCulture))" value="@oWalkImage.Walk_AssociatedFile_Caption" size="100" />
-                    <input type="hidden" name="existingimagename@(iExistingImageCount.ToString(Thread.CurrentThread.CurrentCulture))" value="@oWalkImage.Walk_AssociatedFile_Name" />
+                    <input type="text" name="existingimagecaption@(iExistingImageCount.ToString(Thread.CurrentThread.CurrentCulture))" value="@oWalkImage.WalkAssociatedFileCaption" size="100" />
+                    <input type="hidden" name="existingimagename@(iExistingImageCount.ToString(Thread.CurrentThread.CurrentCulture))" value="@oWalkImage.WalkAssociatedFileName" />
                     &nbsp;
 
                     Marker?
-                    @if (oWalkImage.Walk_AssociatedFile_MarkerID != null)
+                    @if (oWalkImage.WalkAssociatedFileMarkerId != null)
                     {
                         <input type="checkbox" id="existingimageismarker@(iExistingImageCount.ToString(Thread.CurrentThread.CurrentCulture))" name="existingimageismarker@(iExistingImageCount.ToString(Thread.CurrentThread.CurrentCulture))" checked class="imageismarker" />
                     }
@@ -176,9 +178,9 @@
                     <span id="existingimagemarkerdetails@(iExistingImageCount.ToString(Thread.CurrentThread.CurrentCulture))" class="existingimagemarkerdetails">
 
                         <br />Marker name:
-                        <input type="text" size="50" name="existingimagemarkername@(iExistingImageCount.ToString(Thread.CurrentThread.CurrentCulture))" id="existingimagemarkername@(iExistingImageCount.ToString(Thread.CurrentThread.CurrentCulture))" value="@WalkingStick.FormatMarkerAsLine(oWalkImage.Marker)" class="markersuggestions" />
+                        <input type="text" size="50" name="existingimagemarkername@(iExistingImageCount.ToString(Thread.CurrentThread.CurrentCulture))" id="existingimagemarkername@(iExistingImageCount.ToString(Thread.CurrentThread.CurrentCulture))" value="@MyMVCApp.DALEF.WalkingStick.FormatMarkerAsLine(oWalkImage.WalkAssociatedFileMarker)" class="markersuggestions" />
                         Not Found? <input type="checkbox" id="existingimagemarkernotfound@(iExistingImageCount.ToString(Thread.CurrentThread.CurrentCulture))" name="existingimagemarkernotfound@(iExistingImageCount.ToString(Thread.CurrentThread.CurrentCulture))" />
-                        <input type="hidden" id="existingimagemarkerid@(iExistingImageCount.ToString(Thread.CurrentThread.CurrentCulture))" name="existingimagemarkerid@(iExistingImageCount.ToString(Thread.CurrentThread.CurrentCulture))" value="@oWalkImage.Walk_AssociatedFile_MarkerID.ToString()" />
+                        <input type="hidden" id="existingimagemarkerid@(iExistingImageCount.ToString(Thread.CurrentThread.CurrentCulture))" name="existingimagemarkerid@(iExistingImageCount.ToString(Thread.CurrentThread.CurrentCulture))" value="@oWalkImage.WalkAssociatedFileMarkerId.ToString()" />
                     </span>
 
                     <br />
@@ -194,7 +196,7 @@
     </div>
     <br />
 
-    <!--- Section: Edit Existing Additional files------------------------------------------------------------------------------------------>
+    @*<!--- Section: Edit Existing Additional files------------------------------------------------------------------------------------------>*@
 
     <div>
         <strong>Edit Existing Additional Files</strong>
@@ -206,14 +208,14 @@
         for (int iAuxCounter = 1; iAuxCounter <= iqAuxilliaryFiles.Count; iAuxCounter++)
         {
             <div class="editor-field" id="existing_auxilliary_filesdiv@iAuxCounter">
-                @iqAuxilliaryFiles[iAuxCounter - 1].Walk_AssociatedFile_Name  ( @iqAuxilliaryFiles[iAuxCounter - 1].Walk_AssociatedFile_Type ) <em>@iqAuxilliaryFiles[iAuxCounter - 1].Walk_AssociatedFile_Caption</em>
-                Delete? <input type="checkbox" name="delexisting_auxilliary_file@(iAuxCounter)" /> <input type="hidden" name="existingauxfilename@(iAuxCounter.ToString(Thread.CurrentThread.CurrentCulture))" value="@iqAuxilliaryFiles[iAuxCounter - 1].Walk_AssociatedFile_Name" />
-                <input type="hidden" name="existingauxfiletype@(iAuxCounter.ToString(Thread.CurrentThread.CurrentCulture))" value="@iqAuxilliaryFiles[iAuxCounter - 1].Walk_AssociatedFile_Type" />
+                @iqAuxilliaryFiles[iAuxCounter - 1].WalkAssociatedFileName  ( @iqAuxilliaryFiles[iAuxCounter - 1].WalkAssociatedFileType ) <em>@iqAuxilliaryFiles[iAuxCounter - 1].WalkAssociatedFileCaption</em>
+                Delete? <input type="checkbox" name="delexisting_auxilliary_file@(iAuxCounter)" /> <input type="hidden" name="existingauxfilename@(iAuxCounter.ToString(Thread.CurrentThread.CurrentCulture))" value="@iqAuxilliaryFiles[iAuxCounter - 1].WalkAssociatedFileName" />
+                <input type="hidden" name="existingauxfiletype@(iAuxCounter.ToString(Thread.CurrentThread.CurrentCulture))" value="@iqAuxilliaryFiles[iAuxCounter - 1].WalkAssociatedFileType" />
             </div>
         }
     }
 
-    <!---- Add new additional files------------------------------------------------------------------------------------------>
+    @*<!---- Add new additional files------------------------------------------------------------------------------------------>*@
 
     <div>
         <strong>Add New Additional Files</strong><br />
@@ -315,7 +317,7 @@
                 <textarea rows="4" cols="60" name="MarkerDescription" id="MarkerDescription" class="text-box ui-widget-content ui-corner-all"></textarea><br />
                 <label for="MarkerDateLeft">Date Left</label>*<br />
                 <input type="text" name="MarkerDateLeft" id="MarkerDateLeft" class="text-box ui-widget-content ui-corner-all" />
-                <input type="hidden" name="NewMarkerWalkID" id="NewMarkerWalkID" value="@Model.WalkID"/>
+                <input type="hidden" name="NewMarkerWalkID" id="NewMarkerWalkID" value="@Model.WalkId"/>
              </fieldset>
         </form>
 

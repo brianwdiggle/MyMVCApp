@@ -1,5 +1,5 @@
-﻿@using MyMVCApp.DAL
-@model MyMVCAppCS.Models.PaginatedListMVC<MyMVCApp.DAL.Walk>
+﻿@using MyMVCApp.DALEF.Entities
+@model MyMVCAppCS.Models.PaginatedListMVC<MyMVCApp.DALEF.Entities.Walk>
 
     @{ ViewBag.Title = "Walks Sorted by Date";}
 
@@ -128,16 +128,16 @@
 <tr>
     <td>@walknum</td>
     <td>
-        @Html.ActionLink("Edit", "Edit", new { id = item.WalkID })
+        @Html.ActionLink("Edit", "Edit", new { id = item.WalkId })
     </td>
     <td>
         @String.Format("{0:D}", item.WalkDate)
     </td>
     <td>
-        @Html.ActionLink(item.WalkTitle, "Details", new { id = item.WalkID })
+        @Html.ActionLink(item.WalkTitle, "Details", new { id = item.WalkId })
     </td>
     <td>
-        @Html.ActionLink(item.WalkAreaName, "HillsByArea", new { id = item.Area.Arearef.Trim() })
+        @Html.ActionLink(item.WalkAreaName, "HillsByArea", new { id = item.WalkAreaNameNavigation.Arearef.Trim() })
     </td>
     <td>
         @item.CartographicLength
@@ -146,7 +146,7 @@
         @item.MetresOfAscent
     </td>
     <td>
-        @WalkingStick.ConvertTotalTimeToString(item.WalkTotalTime, true)
+        @MyMVCApp.DALEF.WalkingStick.ConvertTotalTimeToString(item.WalkTotalTime, true)
     </td>
     <td>
         @item.WalkAverageSpeedKmh

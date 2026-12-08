@@ -1,6 +1,6 @@
 ﻿
 @using System.Threading
-@model MyMVCApp.DAL.Walk
+@model MyMVCApp.DALEF.Entities.Walk
 
 @{ ViewBag.Title = "Add New Walk";}
 
@@ -59,7 +59,7 @@
     <!-- Section: Summits Visited --------------------------------------------------------------------------------------------------->
 
     <div>
-        @Html.LabelFor(walk => walk.HillAscents)
+        @Html.LabelFor(walk => walk.HillAscent)
     </div>
     @for (int iHillVisitedCounter = 1; iHillVisitedCounter <= 15; iHillVisitedCounter++)
     {

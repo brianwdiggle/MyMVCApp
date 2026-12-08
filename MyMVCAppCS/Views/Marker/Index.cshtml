@@ -1,6 +1,6 @@
 ﻿@using Newtonsoft.Json
 
-@model MyMVCAppCS.Models.PaginatedListMVC<MyMVCApp.DAL.Marker>
+@model MyMVCAppCS.Models.PaginatedListMVC<MyMVCApp.DALEF.Entities.Marker>
     @{ ViewBag.Title = "Markers Paged List"; }
 
     @section ViewSpecificHead
@@ -113,24 +113,24 @@
                 itemNumber = itemNumber + 1;
                 <tr>
                     <td>@itemNumber.ToString()</td>
-                    <td>@Html.ActionLink("Edit", "Edit", new { id = item.MarkerID })</td>
-                    <td>@Html.ActionLink((string)item.MarkerTitle, "Details", new { id = item.MarkerID })</td>
+                    <td>@Html.ActionLink("Edit", "Edit", new { id = item.MarkerId })</td>
+                    <td>@Html.ActionLink((string)item.MarkerTitle, "Details", new { id = item.MarkerId })</td>
                     <td>
                         @if (item.Walk != null)
                         {
                             if (item.Walk.WalkTitle.Length > 40)
                             {
-                                @Html.ActionLink((string)item.Walk.WalkTitle.Substring(0, 40) + "..", "Details", "Walks", new { id = item.Walk.WalkID }, null) }
+                                @Html.ActionLink((string)item.Walk.WalkTitle.Substring(0, 40) + "..", "Details", "Walks", new { id = item.Walk.WalkId }, null) }
 
                             else
                             {
-                                @Html.ActionLink((string)item.Walk.WalkTitle, "Details", "Walks", new { id = item.Walk.WalkID }, null)}
+                                @Html.ActionLink((string)item.Walk.WalkTitle, "Details", "Walks", new { id = item.Walk.WalkId }, null)}
                         }
                     </td>
                     <td>
                         @if (item.Walk != null)
                         {
-                            @Html.ActionLink((string)item.Walk.Area.Areaname, "HillsByArea", "Walks", new { id = item.Walk.Area.Arearef.Trim() }, new { dummy = 1 });
+                            @Html.ActionLink((string)item.Walk.WalkAreaNameNavigation.Areaname, "HillsByArea", "Walks", new { id = item.Walk.WalkAreaNameNavigation.Arearef.Trim() }, new { dummy = 1 });
                         }
                     </td>
                     <td>

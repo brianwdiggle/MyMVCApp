@@ -1,11 +1,12 @@
-﻿using System;
+﻿
 using System.Collections.Generic;
 using System.Linq;
-using System.Web;
+using MyMVCApp.DALEF.Entities;
+
 
 namespace MyMVCAppCS.Models
 {
-    using MyMVCApp.DAL;
+
 
     public class ImageSelector
     {
@@ -16,34 +17,34 @@ namespace MyMVCAppCS.Models
             switch (searchTerm.SearchType)
             {
                 case SearchTermSelection.ImageCaption:
-                      selectedImages= sourceImages.FindAll(image => image.Walk_AssociatedFile_Caption.ToLower().StartsWith(searchTerm.StringVals[0] + " ") ||
-                                         image.Walk_AssociatedFile_Caption.ToLower().EndsWith(" " + searchTerm.StringVals[0]) ||
-                                         image.Walk_AssociatedFile_Caption.ToLower().Contains(" " + searchTerm.StringVals[0] + " ") ||
-                                         image.Walk_AssociatedFile_Caption.ToLower().Equals(searchTerm.StringVals[0]));
+                      selectedImages= sourceImages.FindAll(image => image.WalkAssociatedFileCaption.ToLower().StartsWith(searchTerm.StringVals[0] + " ") ||
+                                         image.WalkAssociatedFileCaption.ToLower().EndsWith(" " + searchTerm.StringVals[0]) ||
+                                         image.WalkAssociatedFileCaption.ToLower().Contains(" " + searchTerm.StringVals[0] + " ") ||
+                                         image.WalkAssociatedFileCaption.ToLower().Equals(searchTerm.StringVals[0]));
 
                     for (int iSearchWord=1; iSearchWord < searchTerm.StringVals.Length; iSearchWord++ )
                     {
                         List<Walk_AssociatedFile> additionalSearchTermImages =
                             sourceImages.FindAll(
                                 image =>
-                                image.Walk_AssociatedFile_Caption.ToLower().StartsWith(
+                                image.WalkAssociatedFileCaption.ToLower().StartsWith(
                                     searchTerm.StringVals[iSearchWord] + " ")
                                 ||
-                                image.Walk_AssociatedFile_Caption.ToLower().EndsWith(
+                                image.WalkAssociatedFileCaption.ToLower().EndsWith(
                                     " " + searchTerm.StringVals[iSearchWord])
                                 ||
-                                image.Walk_AssociatedFile_Caption.ToLower().Contains(
+                                image.WalkAssociatedFileCaption.ToLower().Contains(
                                     " " + searchTerm.StringVals[iSearchWord] + " "));
                         
                         selectedImages = selectedImages.Intersect(additionalSearchTermImages).ToList();
                     }
                     break;
                 case SearchTermSelection.ImageName:
-                    selectedImages = sourceImages.FindAll(image => image.Walk_AssociatedFile_Name.ToLower().Contains(searchTerm.StringVals[0]));
+                    selectedImages = sourceImages.FindAll(image => image.WalkAssociatedFileName.ToLower().Contains(searchTerm.StringVals[0]));
 
                     for (int iSearchWord = 1; iSearchWord < searchTerm.StringVals.Length; iSearchWord++)
                     {
-                        List<Walk_AssociatedFile> additionalSearchTermImages = sourceImages.FindAll(image => image.Walk_AssociatedFile_Name.ToLower().Contains(searchTerm.StringVals[iSearchWord]));
+                        List<Walk_AssociatedFile> additionalSearchTermImages = sourceImages.FindAll(image => image.WalkAssociatedFileName.ToLower().Contains(searchTerm.StringVals[iSearchWord]));
 
                         selectedImages = selectedImages.Intersect(additionalSearchTermImages).ToList();
                     }

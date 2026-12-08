@@ -1,5 +1,5 @@
 ﻿@using System.Threading
-@using MyMVCApp.DAL
+@using MyMVCApp.DALEF.Entities;
 @model MyMVCAppCS.ViewModels.WalkSearchViewModel
 
 @{ViewBag.Title = "Search walking database for Walks"; }
@@ -37,11 +37,11 @@
 
                 <tr>
                     <td>@iResultCounter.ToString(Thread.CurrentThread.CurrentCulture) </td>
-                    <td>@Html.ActionLink(walk.WalkTitle, "Details", "Walks", new { id = walk.WalkID }, new { dummy = 1 })</td>
-                    <td>@Html.ActionLink(walk.WalkAreaName, "HillsByArea", "Walks", new { id = walk.Area.Arearef.Trim() }, new { dummy = 1 })</td>
+                    <td>@Html.ActionLink(walk.WalkTitle, "Details", "Walks", new { id = walk.WalkId }, new { dummy = 1 })</td>
+                    <td>@Html.ActionLink(walk.WalkAreaName, "HillsByArea", "Walks", new { id = walk.WalkAreaNameNavigation.Arearef.Trim() }, new { dummy = 1 })</td>
                     <td>@walk.CartographicLength</td>
                     <td>@walk.MetresOfAscent</td>
-                    <td>@WalkingStick.ConvertTotalTimeToString(walk.WalkTotalTime, true)</td>
+                    <td>@MyMVCApp.DALEF.WalkingStick.ConvertTotalTimeToString(walk.WalkTotalTime, true)</td>
                     <td>@walk.WalkAverageSpeedKmh</td>
                     <td>@walk.WalkDate.ToString("dd MMMM yyyy")</td>
                 </tr> } }

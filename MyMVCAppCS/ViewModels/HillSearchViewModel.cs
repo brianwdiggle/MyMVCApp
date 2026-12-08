@@ -1,7 +1,7 @@
 ﻿
 namespace MyMVCAppCS.ViewModels
 {
-    using MyMVCApp.DAL;
+    using MyMVCApp.DALEF.Entities;
     using System.Collections.Generic;
     using System.ComponentModel.DataAnnotations;
     using System.Linq;
