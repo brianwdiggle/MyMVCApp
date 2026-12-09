@@ -168,3 +168,4 @@ C:\WalkingWebSite\MyMVCApp\MyMVCAppCS\bin\zh-Hans\Microsoft.Data.SqlClient.resou
 C:\WalkingWebSite\MyMVCApp\MyMVCAppCS\bin\zh-Hant\Microsoft.Data.SqlClient.resources.dll
 C:\WalkingWebSite\MyMVCApp\MyMVCAppCS\bin\MyMVCApp.DALEF.dll
 C:\WalkingWebSite\MyMVCApp\MyMVCAppCS\bin\MyMVCApp.DALEF.pdb
+C:\WalkingWebSite\MyMVCApp\MyMVCAppCS\bin\System.Drawing.Common.dll
