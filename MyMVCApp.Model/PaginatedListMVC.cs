@@ -1,7 +1,7 @@
 ﻿using System;
 using System.Linq;
 
-namespace MyMVCAppCS.Models
+namespace MyMVCApp.Model
 {
     public class PaginatedListMVC<T> : PaginatedList<T>
     {
@@ -47,7 +47,7 @@ namespace MyMVCAppCS.Models
 
             _MaxPaginationLinks = iMaxPageLinks;
             _PageNavigationLinks = GeneratePaginationLinks(urlbase, strOrderBy, strPageSize);
-            _RecordsShowing = GenerateRecordsShowing(iPageIndex, iPageSize);
+            _RecordsShowing = GenerateRecordsShowing(iPageIndex);
 
         }
 
@@ -57,7 +57,7 @@ namespace MyMVCAppCS.Models
         // Decription:   Returns string with "showing x-y of z"
         //---------------------------------------------------------------
 
-        private string GenerateRecordsShowing(int iPageIndex, int iPageSize)
+        private string GenerateRecordsShowing(int iPageIndex)
         {
 
             string strRecsShowing = "";

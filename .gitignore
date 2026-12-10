@@ -723,3 +723,4 @@ FodyWeavers.xsd
 /MyMVCApp.Model/obj/Debug/MyMVCApp.Model.csproj.FileListAbsolute.txt
 /SeleniumTests/obj/Debug/DesignTimeResolveAssemblyReferencesInput.cache
 /MyMVCApp.DAL/obj/Debug/MyMVCApp.DAL.csproj.FileListAbsolute.txt
+MyMVCAppCore/wwwroot/Content/images/

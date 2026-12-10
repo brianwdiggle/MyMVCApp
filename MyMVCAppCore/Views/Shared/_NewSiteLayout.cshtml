@@ -1,0 +1,96 @@
+﻿@using MyMVCApp.Model
+
+<!DOCTYPE html>
+@inject MVCAppCore.Services.IAppStateService AppState
+<html>
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewBag.Title </title>
+    <link rel="stylesheet" href="~/Content/NewSite.css" />
+    @RenderSection("ViewSpecificHead", false)
+    <link rel="stylesheet" href="https://labs.os.uk/public/os-api-branding/v0.3.1/os-api-branding.css" />
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <link rel="home" id="ApplicationRoot" href="@Url.Content("~/")" />
+    <link rel="stylesheet" href="~/Content/MapStyle.css" />
+    <!-- Leaflet fullscreen plugin -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet.fullscreen@3.0.2/Control.FullScreen.css" />
+    <!-- OS API Branding - needed? -->
+    <script src="https://labs.os.uk/public/os-api-branding/v0.3.1/os-api-branding.js"></script>
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/proj4js/2.7.0/proj4.js"></script>
+    <script src="~/Scripts/os-transform.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/proj4leaflet/1.0.2/proj4leaflet.min.js"></script>
+    <script type="text/javascript" src="~/Scripts/LeafletHelper.js"></script>
+    <!-- Leaflet fullscreen plugin -->
+    <script src="https://cdn.jsdelivr.net/npm/leaflet.fullscreen@3.0.2/Control.FullScreen.js"></script>
+
+</head>
+<body>
+    <div class="topnavbarbg-img">
+        <div class="navbarcontainer">
+            <ul class="navbarlist">
+                <li class="left">
+                    @Html.ActionLink("Brian's Walking Site", "Index", "Walks", null, new { @class = "color: gold" })
+                    @if (AppState.DataTierTarget.Equals(WalkingConstants.LIVE_DB_TIER))
+                    {
+                        <sup>@Html.ActionLink("LIVE", "Index", "Config")</sup>
+                    }
+                    else
+                    {
+                        <sup>@Html.ActionLink("DEV", "Index", "Config")</sup>
+                    }
+                </li>
+                <li class="right">@Html.ActionLink("Add Walk", "CreateAuto", "Walks")</li>
+                <li class="right">@Html.ActionLink("Progress", "Index", "Progress")</li>
+                <li class="right">@Html.ActionLink("Ascents", "Index", "HillAscent", new { OrderBy = "DateDesc" }, new { dummy = 0 })</li>
+                <li class="right">@Html.ActionLink("Markers", "Index", "Marker")</li>
+                <li class="right">@Html.ActionLink("Hills", "HillClasses", "Walks")</li>
+                <li class="right">@Html.ActionLink("Areas", "Index", "Area")</li>
+                <li class="right">@Html.ActionLink("Wainwrights", "HillsInClassification", "Walks", new { id = "W" }, new { dummy = 0 })</li>
+                <li class="right">@Html.ActionLink("Outlying", "HillsInClassification", "Walks", new { id = "WO" }, new { dummy = 0 }) </li>
+                <li class="right">@Html.ActionLink("Birketts", "HillsInClassification", "Walks", new { id = "B" }, new { dummy = 0 })</li>
+                <li class="right">@Html.ActionLink("Walks", "WalksByDate", "Walks", new { OrderBy = "DateDesc" }, new { dummy = 0 })</li>
+                <li class="right">@Html.ActionLink("Search", "Index", "Search")</li>
+            </ul>
+        </div>
+    </div>
+
+    @RenderBody()
+
+    <div class="footernavbarbg-img">
+        <div class="navbarcontainer">
+            <ul class="navbarlist">
+                <li class="left">
+                    @Html.ActionLink("Brian's Walking Site", "Index", "Walks", null, new { @class = "color: gold" })
+                    @if (AppState.DataTierTarget.Equals(WalkingConstants.LIVE_DB_TIER))
+                    {
+                        <sup>@Html.ActionLink("LIVE", "Index", "Config")</sup>
+                    }
+                    else
+                    {
+                        <sup>@Html.ActionLink("DEV", "Index", "Config")</sup>
+                    }
+                </li>
+                <li class="right">@Html.ActionLink("Add Walk", "CreateAuto", "Walks")</li>
+                <li class="right">@Html.ActionLink("Progress", "Index", "Progress")</li>
+                <li class="right">@Html.ActionLink("Ascents", "Index", "HillAscent", new { OrderBy = "DateDesc" }, new { dummy = 0 })</li>
+                <li class="right">@Html.ActionLink("Markers", "Index", "Marker")</li>
+                <li class="right">@Html.ActionLink("Hills", "HillClasses", "Walks")</li>
+                <li class="right">@Html.ActionLink("Areas", "Index", "Area")</li>
+                <li class="right">@Html.ActionLink("Wainwrights", "HillsInClassification", "Walks", new { id = "W" }, new { dummy = 0 })</li>
+                <li class="right">@Html.ActionLink("Outlying", "HillsInClassification", "Walks", new { id = "WO" }, new { dummy = 0 }) </li>
+                <li class="right">@Html.ActionLink("Birketts", "HillsInClassification", "Walks", new { id = "B" }, new { dummy = 0 })</li>
+                <li class="right">@Html.ActionLink("Walks", "WalksByDate", "Walks", new { OrderBy = "DateDesc" }, new { dummy = 0 })</li>
+                <li class="right">@Html.ActionLink("Search", "Index", "Search")</li>
+            </ul>
+        </div>
+    </div>
+    <div class="spacerdiv"></div>
+    <div class="sitefooter">
+        &copy;2010,2011,2022,2023,2024,2025, 2026 BWD, C# version 2013<br />
+        Usage Location= @AppState.UsageLocation<br />
+    </div>
+
+</body>
+</html>

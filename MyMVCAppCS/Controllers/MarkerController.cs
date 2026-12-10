@@ -1,15 +1,18 @@
 ﻿using System.Linq;
+using System;
+using System.Collections.Generic;
+using System.Web.Mvc;
 using MyMVCApp.DALEF.Entities;
 using MyMVCApp.DALEF.Interfaces;
 using MyMVCApp.DALEF.Repositories;
 using MyMVCApp.DALEF;
-using System.Web.Mvc;
+
+using MyMVCApp.Model;
+
 
 namespace MyMVCAppCS.Controllers
 {
-    using MyMVCAppCS.Models;
-    using System;
-    using System.Collections.Generic;
+
 
     public class MarkerController : Controller
     {

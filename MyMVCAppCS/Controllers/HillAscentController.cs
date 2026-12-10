@@ -4,7 +4,7 @@ using System.Web.Mvc;
 using MyMVCApp.DALEF.Entities;
 using MyMVCApp.DALEF.Interfaces;
 using MyMVCApp.DALEF.Repositories;
-using MyMVCAppCS.Models;
+using MyMVCApp.Model;
 
 namespace MyMVCAppCS.Controllers
 {

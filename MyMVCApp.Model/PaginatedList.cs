@@ -2,7 +2,7 @@
 using System.Collections.Generic;
 using System.Linq;
 
-namespace MyMVCAppCS.Models
+namespace MyMVCApp.Model
 {
     public class PaginatedList<T> : List<T>
     {
