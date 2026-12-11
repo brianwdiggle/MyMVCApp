@@ -26,7 +26,7 @@
                 strLinkText = strHillClass;
                 // Warning!!! Optional parameters not supported at all
             }
-            return ("<a href=\"" +  strApplicationRoot + "Walks/HillsInClassification/" 
+            return ("<a href=\"" +  strApplicationRoot + "Walk/HillsInClassification/" 
                         + (strHillClass + ("\">" 
                         + (strLinkText + "</a>"))));
         }
@@ -53,7 +53,7 @@
                     {
                         oSb.Append(", ");
                     }
-                    oSb.Append("<a href=\"" + strApplicationRoot + "Walks/HillsInClassification/" 
+                    oSb.Append("<a href=\"" + strApplicationRoot + "Walk/HillsInClassification/" 
                                     + (strClass + ("\">" 
                                     + (strClass + "</a>"))));
                 }
@@ -949,7 +949,7 @@
                     break;
             }
 
-            strPopupText = "<a href=\"/Walks/HillDetails/" + oHA.HillnumberNavigation.Hillnumber.ToString() + "\">" + oHA.HillnumberNavigation.Hillname + " (" + oHA.HillnumberNavigation.Metres + "m, " + oHA.HillnumberNavigation.Feet + "ft)</a><br/>" + strNumberOfAscents;
+            strPopupText = "<a href=\"/Walk/HillDetails/" + oHA.HillnumberNavigation.Hillnumber.ToString() + "\">" + oHA.HillnumberNavigation.Hillname + " (" + oHA.HillnumberNavigation.Metres + "m, " + oHA.HillnumberNavigation.Feet + "ft)</a><br/>" + strNumberOfAscents;
    
             return strPopupText;
         }
@@ -1005,7 +1005,7 @@
                 DateTime oDT = (DateTime)oHill.FirstClimbedDate;
                 strAscents = oHill.NumberOfAscents.ToString() + " ascents.</br>First ascent: " + oDT.ToString("dd MMM yyyy");
             }
-            strPopupText = "<a href=\"/Walks/HillDetails/" + oHill.Hillnumber.ToString() + "\">" + oHill.Hillname + " (" + oHill.Metres.ToString() + "m ," + oHill.Feet.ToString() + "ft)</a>" + "<br/>" + strAscents;
+            strPopupText = "<a href=\"/Walk/HillDetails/" + oHill.Hillnumber.ToString() + "\">" + oHill.Hillname + " (" + oHill.Metres.ToString() + "m ," + oHill.Feet.ToString() + "ft)</a>" + "<br/>" + strAscents;
 
             return strPopupText;
         }

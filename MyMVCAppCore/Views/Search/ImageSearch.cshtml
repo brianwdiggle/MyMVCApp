@@ -44,7 +44,7 @@
                             <em>@imageFile.WalkAssociatedFileCaption</em>
                         </td>
 
-                        <td> @Html.ActionLink(imageFile.Walk.WalkTitle, "Details", "Walks", new { id = imageFile.Walk.WalkId }, new { dummy = 1 })</td>
+                        <td> @Html.ActionLink(imageFile.Walk.WalkTitle, "Details", "Walk", new { id = imageFile.Walk.WalkId }, new { dummy = 1 })</td>
                         <td>@imageFile.Walk.WalkDate.ToString("dd MMMM yyyy")</td>
                     </tr>
 

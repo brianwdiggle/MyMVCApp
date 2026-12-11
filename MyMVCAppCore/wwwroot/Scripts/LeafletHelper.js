@@ -173,7 +173,7 @@ function getAllHillsInMapBounds() {
     var newbounds = map.getBounds();
 
     $.ajax({
-        url: document.getElementById("ApplicationRoot").getAttribute("href") + "Walks/_HillsInMapBounds",
+        url: document.getElementById("ApplicationRoot").getAttribute("href") + "Walk/_HillsInMapBounds",
         type: "get",
         data: {
             neLat: newbounds._northEast.lat,
@@ -196,7 +196,7 @@ function getAllHillsInClassInMapBounds(urlpathparam) {
     var newbounds = map.getBounds();
 
     $.ajax({
-        url: document.getElementById("ApplicationRoot").getAttribute("href") + "Walks/_HillsInClassInBounds",
+        url: document.getElementById("ApplicationRoot").getAttribute("href") + "Walk/_HillsInClassInBounds",
         type: "get",
         data: {
             urlpath: urlpathparam,

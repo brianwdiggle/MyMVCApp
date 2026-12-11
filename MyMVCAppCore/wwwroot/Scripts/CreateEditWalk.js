@@ -2,7 +2,7 @@
 /
 / Script: CreateEditWalk.js
 /
-/ Description: Script which implements client side logic to support creation and editing of walks
+/ Description: Script which implements client side logic to support creation and editing of Walk
 /
 / Dependencies:
 /    1. jQuery 2.1.1
@@ -22,7 +22,7 @@ $(function () {
     $("#MarkerLeftOnHill").autocomplete({
         source: function (request, response) {
             $.ajax({
-                url: getHome() +  "Walks/HillSuggestions",
+                url: getHome() +  "Walk/HillSuggestions",
                 dataType: "json",
                 data: {
                     term: request.term,
@@ -51,7 +51,7 @@ $(function () {
     }
 
     $("#WalkAreaName").autocomplete({
-        source: getHome() + "Walks/WalkAreaSuggestions",
+        source: getHome() + "Walk/WalkAreaSuggestions",
         minLength: 2,
         select: function (event, ui) {
             extractareaid(ui.item.value);
@@ -68,7 +68,7 @@ $(function () {
         $("#VisitedSummit" + iSummitVisitCount).autocomplete({
             source: function (request, response) {
                 $.ajax({
-                    url: getHome() + "Walks/HillSuggestions",
+                    url: getHome() + "Walk/HillSuggestions",
                     dataType: "json",
                     data: {
                         term: request.term,
@@ -105,7 +105,7 @@ $(function () {
     $(document).on("keydown.autocomplete", ".markersuggestions", function () {
 
         $(this).autocomplete({
-            source: getHome()+ "Walks/MarkerSuggestions",
+            source: getHome()+ "Walk/MarkerSuggestions",
             minLength: 2,
             select: function (event, ui) {
                 var elementroot = event.target.id.replace(/[0-9]/g, '');
@@ -157,7 +157,7 @@ $(function () {
     //---Function used in CreateAuto to check that files source image files exist in the specified absoute directory
     $('#walkimages_sourcedir').change(function (e) {
 
-        $.getJSON(getHome() + 'Walks/CreateAutoCheckImageSourceFiles', { absolutedir: $('#walkimages_sourcedir').val(), filenameprefix: $('#walkfiles_nameprefix').val() }, function (oResults) {
+        $.getJSON(getHome() + 'Walk/CreateAutoCheckImageSourceFiles', { absolutedir: $('#walkimages_sourcedir').val(), filenameprefix: $('#walkfiles_nameprefix').val() }, function (oResults) {
             if (oResults.error.length > 0) {
                 alert(oResults.error);
                 $('#walkimages_sourcedir').focus();
@@ -169,7 +169,7 @@ $(function () {
     //---Function used in CreateAuto to check that the destination relative directory exists
     $('#walkimages_destinationdir').change(function (e) {
 
-        $.getJSON(getHome() + 'Walks/CreateAutoCheckDestinationDir', { relativedir: $('#walkimages_destinationdir').val() }, function (oResults) {
+        $.getJSON(getHome() + 'Walk/CreateAutoCheckDestinationDir', { relativedir: $('#walkimages_destinationdir').val() }, function (oResults) {
             if (oResults.error.length > 0) {
                 alert(oResults.error);
                 $('#walkimages_destinationdir').focus();
@@ -181,7 +181,7 @@ $(function () {
     //---Function used in CreateAuto to check that the destination relative directory contains some files matching the name prefix
     $('#walkfiles_nameprefix').change(function (e) {
 
-        $.getJSON(getHome() + 'Walks/CreateAutoCheckNamePrefix', { relativedir: $('#walkimages_destinationdir').val(), nameprefix: $('#walkfiles_nameprefix').val() }, function (oResults) {
+        $.getJSON(getHome() + 'Walk/CreateAutoCheckNamePrefix', { relativedir: $('#walkimages_destinationdir').val(), nameprefix: $('#walkfiles_nameprefix').val() }, function (oResults) {
             if (oResults.error != null && oResults.error.length > 0) {
                 alert(oResults.error);
                 $('#walkfiles_nameprefix').focus();            
@@ -202,7 +202,7 @@ $(function () {
 
         var auxilliaryfilenumber = extractnumber("auxilliary_file", e.target.id);
 
-        $.getJSON(getHome() + 'Walks/CheckFileInWebrootJSON', { imagepath: $('#auxilliary_file' + auxilliaryfilenumber).val() }, function (oResults) {
+        $.getJSON(getHome() + 'Walk/CheckFileInWebrootJSON', { imagepath: $('#auxilliary_file' + auxilliaryfilenumber).val() }, function (oResults) {
             if (oResults.isinpath == "False") {
                 alert('The file you specified is either not in the web site root or does not exist');
                 $('#auxilliary_file' + auxilliaryfilenumber).val("");
@@ -246,7 +246,7 @@ $(document).ready(function () {
     /*----Then insert the images together with ImageCaption text boxes into the DOM------*/
     $('#getimages').click(function () {
 
-        $.get(getHome() + 'Walks/CheckImages', { imagepath: $("#images_path").val() }, function (oResults) {
+        $.get(getHome() + 'Walk/CheckImages', { imagepath: $("#images_path").val() }, function (oResults) {
 
             for (var iImageCount = 1; iImageCount <= oResults.imagesfound; iImageCount = iImageCount + 1) {
 
@@ -346,7 +346,7 @@ $(document).ready(function () {
                 if (bValid) {
 
                     /*-----Do AJAX call to add insert the new marker so that its available immediately for selection----*/
-                    $.getJSON(getHome() + 'Walks/CreateMarker', { mtitle: markertitle.val(), mdesc: markerdescription.val(), mdate: markerdateleft.val(), mhillid: markerhillid.val(), mgps: markergps.val() },
+                    $.getJSON(getHome() + 'Walk/CreateMarker', { mtitle: markertitle.val(), mdesc: markerdescription.val(), mdate: markerdateleft.val(), mhillid: markerhillid.val(), mgps: markergps.val() },
                         function (oResults, status) {
                             if (status == "success") {
                                 $('#WalkMarkers').append('<br/>&nbsp;<br/><table class="markercreated"><tr><td colspan="2"><strong>Marker Created</strong></td></tr>' +

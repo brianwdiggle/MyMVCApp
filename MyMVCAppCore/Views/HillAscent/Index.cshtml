@@ -103,10 +103,10 @@
             <tr>
                 <td>@itemNumber.ToString()</td>
                 <td>@String.Format("{0:D}", item.AscentDate)</td>
-                <td>@Html.ActionLink(item.HillnumberNavigation.Hillname, "HillDetails", "Walks", new { id = item.Hillnumber }, new { dummy = 1 })</td>
+                <td>@Html.ActionLink(item.HillnumberNavigation.Hillname, "HillDetails", "Walk", new { id = item.Hillnumber }, new { dummy = 1 })</td>
                 <td>@item.HillnumberNavigation.Metres.ToString()</td>
                 <td>
-                    @Html.ActionLink(item.Walk.WalkTitle, "Details", "Walks", new { id = item.WalkId }, new { dummy = 1 })
+                    @Html.ActionLink(item.Walk.WalkTitle, "Details", "Walk", new { id = item.WalkId }, new { dummy = 1 })
                 </td>
             </tr>
         }

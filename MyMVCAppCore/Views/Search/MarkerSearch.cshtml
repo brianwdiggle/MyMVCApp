@@ -47,7 +47,7 @@
                         <td>
                             @if (marker.Hillnumber != null)
                             {
-                                @Html.ActionLink(marker.HillnumberNavigation.Hillname, "HillDetails", "Walks", new { id = marker.HillnumberNavigation.Hillnumber }, new { dummy = 1 })}
+                                @Html.ActionLink(marker.HillnumberNavigation.Hillname, "HillDetails", "Walk", new { id = marker.HillnumberNavigation.Hillnumber }, new { dummy = 1 })}
                         </td>
                         <td>@marker.GpsReference</td>
                         <td>@marker.DateLeft.ToString("dd MMMM yyyy")</td>

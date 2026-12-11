@@ -30,7 +30,7 @@
 
         /*----Associate an autocomplete AJAX based widget with the left on hill textbox------*/
         $("#LeftOnHillName").autocomplete({
-            source: getHome() + "Walks/HillSuggestions",
+            source: getHome() + "Walk/HillSuggestions",
             minLength: 2,
             select: function (event, ui) {
                 var hillid = extractid(ui.item.value);
@@ -40,7 +40,7 @@
 
         /*----Associate an autocomplete AJAX based widget with the walk name textbox------*/
         $("#MarkerLeftOnWalkName").autocomplete({
-            source: getHome() + "Walks/WalkSuggestions",
+            source: getHome() + "Walk/WalkSuggestions",
             minLength: 2,
             select: function (event, ui) {
                 var walkid = extractid(ui.item.value);

@@ -21,7 +21,7 @@
     $(function () {
         $().ready(function() {
             $("#Hillnumber").autocomplete({
-                source: getHome() + "Walks/HillSuggestions",
+                source: getHome() + "Walk/HillSuggestions",
                 minLength: 2,
                 select: function(event, ui) {
                     var hillid = extractid(ui.item.value);
@@ -39,7 +39,7 @@
             }
         
             $("#WalkTitle").autocomplete({
-                source: getHome() + "Walks/WalkSuggestions",
+                source: getHome() + "Walk/WalkSuggestions",
                 minLength: 2,
                 select: function(event, ui) {
                     var walkid = extractid(ui.item.value);

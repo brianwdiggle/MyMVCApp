@@ -31,7 +31,7 @@
         <div class="navbarcontainer">
             <ul class="navbarlist">
                 <li class="left">
-                    @Html.ActionLink("Brian's Walking Site", "Index", "Walks", null, new { @class = "color: gold" })
+                    @Html.ActionLink("Brian's Walking Site", "Index", "Walk", null, new { @class = "color: gold" })
                     @if (AppState.DataTierTarget.Equals(WalkingConstants.LIVE_DB_TIER))
                     {
                         <sup>@Html.ActionLink("LIVE", "Index", "Config")</sup>
@@ -41,16 +41,16 @@
                         <sup>@Html.ActionLink("DEV", "Index", "Config")</sup>
                     }
                 </li>
-                <li class="right">@Html.ActionLink("Add Walk", "CreateAuto", "Walks")</li>
+                <li class="right">@Html.ActionLink("Add Walk", "CreateAuto", "Walk")</li>
                 <li class="right">@Html.ActionLink("Progress", "Index", "Progress")</li>
                 <li class="right">@Html.ActionLink("Ascents", "Index", "HillAscent", new { OrderBy = "DateDesc" }, new { dummy = 0 })</li>
                 <li class="right">@Html.ActionLink("Markers", "Index", "Marker")</li>
-                <li class="right">@Html.ActionLink("Hills", "HillClasses", "Walks")</li>
+                <li class="right">@Html.ActionLink("Hills", "HillClasses", "Walk")</li>
                 <li class="right">@Html.ActionLink("Areas", "Index", "Area")</li>
-                <li class="right">@Html.ActionLink("Wainwrights", "HillsInClassification", "Walks", new { id = "W" }, new { dummy = 0 })</li>
-                <li class="right">@Html.ActionLink("Outlying", "HillsInClassification", "Walks", new { id = "WO" }, new { dummy = 0 }) </li>
-                <li class="right">@Html.ActionLink("Birketts", "HillsInClassification", "Walks", new { id = "B" }, new { dummy = 0 })</li>
-                <li class="right">@Html.ActionLink("Walks", "WalksByDate", "Walks", new { OrderBy = "DateDesc" }, new { dummy = 0 })</li>
+                <li class="right">@Html.ActionLink("Wainwrights", "HillsInClassification", "Walk", new { id = "W" }, new { dummy = 0 })</li>
+                <li class="right">@Html.ActionLink("Outlying", "HillsInClassification", "Walk", new { id = "WO" }, new { dummy = 0 }) </li>
+                <li class="right">@Html.ActionLink("Birketts", "HillsInClassification", "Walk", new { id = "B" }, new { dummy = 0 })</li>
+                <li class="right">@Html.ActionLink("Walks", "WalksByDate", "Walk", new { OrderBy = "DateDesc" }, new { dummy = 0 })</li>
                 <li class="right">@Html.ActionLink("Search", "Index", "Search")</li>
             </ul>
         </div>
@@ -62,7 +62,7 @@
         <div class="navbarcontainer">
             <ul class="navbarlist">
                 <li class="left">
-                    @Html.ActionLink("Brian's Walking Site", "Index", "Walks", null, new { @class = "color: gold" })
+                    @Html.ActionLink("Brian's Walking Site", "Index", "Walk", null, new { @class = "color: gold" })
                     @if (AppState.DataTierTarget.Equals(WalkingConstants.LIVE_DB_TIER))
                     {
                         <sup>@Html.ActionLink("LIVE", "Index", "Config")</sup>
@@ -72,16 +72,16 @@
                         <sup>@Html.ActionLink("DEV", "Index", "Config")</sup>
                     }
                 </li>
-                <li class="right">@Html.ActionLink("Add Walk", "CreateAuto", "Walks")</li>
+                <li class="right">@Html.ActionLink("Add Walk", "CreateAuto", "Walk")</li>
                 <li class="right">@Html.ActionLink("Progress", "Index", "Progress")</li>
                 <li class="right">@Html.ActionLink("Ascents", "Index", "HillAscent", new { OrderBy = "DateDesc" }, new { dummy = 0 })</li>
                 <li class="right">@Html.ActionLink("Markers", "Index", "Marker")</li>
-                <li class="right">@Html.ActionLink("Hills", "HillClasses", "Walks")</li>
+                <li class="right">@Html.ActionLink("Hills", "HillClasses", "Walk")</li>
                 <li class="right">@Html.ActionLink("Areas", "Index", "Area")</li>
-                <li class="right">@Html.ActionLink("Wainwrights", "HillsInClassification", "Walks", new { id = "W" }, new { dummy = 0 })</li>
-                <li class="right">@Html.ActionLink("Outlying", "HillsInClassification", "Walks", new { id = "WO" }, new { dummy = 0 }) </li>
-                <li class="right">@Html.ActionLink("Birketts", "HillsInClassification", "Walks", new { id = "B" }, new { dummy = 0 })</li>
-                <li class="right">@Html.ActionLink("Walks", "WalksByDate", "Walks", new { OrderBy = "DateDesc" }, new { dummy = 0 })</li>
+                <li class="right">@Html.ActionLink("Wainwrights", "HillsInClassification", "Walk", new { id = "W" }, new { dummy = 0 })</li>
+                <li class="right">@Html.ActionLink("Outlying", "HillsInClassification", "Walk", new { id = "WO" }, new { dummy = 0 }) </li>
+                <li class="right">@Html.ActionLink("Birketts", "HillsInClassification", "Walk", new { id = "B" }, new { dummy = 0 })</li>
+                <li class="right">@Html.ActionLink("Walks", "WalksByDate", "Walk", new { OrderBy = "DateDesc" }, new { dummy = 0 })</li>
                 <li class="right">@Html.ActionLink("Search", "Index", "Search")</li>
             </ul>
         </div>

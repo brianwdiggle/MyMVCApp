@@ -116,7 +116,7 @@
                 iResultCounter++;
                 <tr>
                     <td>@iResultCounter.ToString(Thread.CurrentThread.CurrentCulture)</td>
-                    <td>@Html.ActionLink(oHill.Hillname ?? "", "HillDetails", "Walks", new { id = oHill.Hillnumber }, new { dummy = 1 })</td>
+                    <td>@Html.ActionLink(oHill.Hillname ?? "", "HillDetails", "Walk", new { id = oHill.Hillnumber }, new { dummy = 1 })</td>
                     <td>@oHill.Classification</td>
                     <td>@oHill.Feet</td>
                     <td>@oHill.FirstClimbedDate</td>

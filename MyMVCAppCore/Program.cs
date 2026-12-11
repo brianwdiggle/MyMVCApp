@@ -41,6 +41,6 @@ app.UseAuthorization();
 
 app.MapControllerRoute(
     name: "default",
-    pattern: "{controller=Walks}/{action=Index}/{id?}");
+    pattern: "{controller=Walk}/{action=Index}/{id?}");
 
 app.Run();

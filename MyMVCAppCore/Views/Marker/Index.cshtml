@@ -142,18 +142,18 @@
                     {
                         if (item.Walk.WalkTitle.Length > 40)
                         {
-                            @Html.ActionLink(item.Walk.WalkTitle.Substring(0, 40) + "..", "Details", "Walks", new { id = item.Walk.WalkId }, null)
+                            @Html.ActionLink(item.Walk.WalkTitle.Substring(0, 40) + "..", "Details", "Walk", new { id = item.Walk.WalkId }, null)
                         }
                         else
                         {
-                            @Html.ActionLink(item.Walk.WalkTitle, "Details", "Walks", new { id = item.Walk.WalkId }, null)
+                            @Html.ActionLink(item.Walk.WalkTitle, "Details", "Walk", new { id = item.Walk.WalkId }, null)
                         }
                     }
                 </td>
                 <td>
                     @if (item.Walk?.WalkAreaNameNavigation != null)
                     {
-                        @Html.ActionLink(item.Walk.WalkAreaNameNavigation.Areaname, "HillsByArea", "Walks", new { id = item.Walk.WalkAreaNameNavigation.Arearef.Trim() }, new { dummy = 1 })
+                        @Html.ActionLink(item.Walk.WalkAreaNameNavigation.Areaname, "HillsByArea", "Walk", new { id = item.Walk.WalkAreaNameNavigation.Arearef.Trim() }, new { dummy = 1 })
                     }
                 </td>
                 <td>

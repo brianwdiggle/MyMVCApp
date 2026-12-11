@@ -36,7 +36,7 @@ namespace MyMVCAppCS.Controllers
         }
 
         //
-        // GET: /Walks/
+        // GET: /Walk/
         public ActionResult Index()
         {
             ViewBag.MVCVersion = typeof(Controller).Assembly.GetName().Version;
@@ -163,7 +163,7 @@ namespace MyMVCAppCS.Controllers
             PaginatedListMVC<Hill> iqPaginatedHills = new PaginatedListMVC<Hill>(iqHillsInWalkingArea,
                                                                                 page,
                                                                                 pageSize,
-                                                                                Url.RouteUrl("Default", new { action="HillsByArea", controller="Walks"}),
+                                                                                Url.RouteUrl("Default", new { action="HillsByArea", controller="Walk"}),
                                                                                 maxPageLinks,
                                                                                 "?OrderBy" + orderBy, "");
 
@@ -278,7 +278,7 @@ namespace MyMVCAppCS.Controllers
 
         // -------------------------------------------------------------------------------------
         //  Function: HillInClassification
-        //  URL     : /Walks/HillsInClassification/Classref/[Pagenumber]
+        //  URL     : /Walk/HillsInClassification/Classref/[Pagenumber]
         //  Descr   : Return a list of hills with classification as specified by id parameter
         //            optional page parameter provides pagination.
         // --------------------------------------------------------------------------------------
@@ -360,7 +360,7 @@ namespace MyMVCAppCS.Controllers
         PaginatedListMVC<Hill> iqPaginatedHills = new PaginatedListMVC<Hill>(IQHillsInClassificaton, 
                                                                             page, 
                                                                             requestPageSize,
-                                                                            Url.RouteUrl("Default", new { action="HillsInClassification", controller="Walks"}),
+                                                                            Url.RouteUrl("Default", new { action="HillsInClassification", controller="Walk"}),
                                                                             maxPageLinks,
                                                                             "&OrderBy=" + orderBy,
                                                                             "&requestPageSize=" +requestPageSize.ToString());
@@ -407,7 +407,7 @@ namespace MyMVCAppCS.Controllers
 
         // -------------------------------------------------------------------------------------
         //  Function: WalksByDate
-        //  URL     : /Walks/WalksByDate/OrderBy/{page}
+        //  URL     : /Walk/WalksByDate/OrderBy/{page}
         //  Descr   : Return a list of walks by date, order as per the OrderBy parameter
         // --------------------------------------------------------------------------------------
         public ActionResult WalksByDate(string OrderBy, int page=1) {
@@ -518,7 +518,7 @@ namespace MyMVCAppCS.Controllers
 
         // -------------------------------------------------------------------------------------
         //  Function: Details(Walk ID)
-        //  URL     : /Walks/Details/{WalkID}
+        //  URL     : /Walk/Details/{WalkID}
         //  Descr   : Return a list of walks by date, order as per the OrderBy parameter
         // --------------------------------------------------------------------------------------
         public ActionResult Details(int? id)
@@ -693,7 +693,7 @@ namespace MyMVCAppCS.Controllers
 
         // -------------------------------------------------------------------------------------
         //  Function: CreateAuto  (GET)
-        //  URL     : /Walks/CreateAuto
+        //  URL     : /Walk/CreateAuto
         //  Descr   : Create Walk form
         // --------------------------------------------------------------------------------------
         public ActionResult CreateAuto()
@@ -713,7 +713,7 @@ namespace MyMVCAppCS.Controllers
 
         // -------------------------------------------------------------------------------------
         //  Function: CreateAuto  (POST)
-        //  URL     : /Walks/CreateAuto
+        //  URL     : /Walk/CreateAuto
         //  Descr   : Create Walk form
         // --------------------------------------------------------------------------------------
         [AcceptVerbs(HttpVerbs.Post)]
@@ -757,7 +757,7 @@ namespace MyMVCAppCS.Controllers
 
         // -------------------------------------------------------------------------------------
         //  Function: Edit  (POST)
-        //  URL     : /Walks/Edit/Id
+        //  URL     : /Walk/Edit/Id
         //  Descr   : 1. Get the existing id into a walk object
         //            2. Based on the form variables, update the walk object and submit chnages
         // --------------------------------------------------------------------------------------
@@ -1071,11 +1071,8 @@ namespace MyMVCAppCS.Controllers
 
 
         /// <summary>
-        /// Name: _MarkersInMapBounds
-        /// Desc: Given a map bounds defition which is a rectangle of SW and NE points in lat/long format,
-        ///          a) query database for markers in these bounds
-        ///          b) return the set of markers in 
-        ///          
+        /// Name: _HillsInMapBounds
+        /// Desc: 
         /// </summary>
         /// <param name="neLat"></param>
         /// <param name="neLng"></param>
@@ -1121,7 +1118,7 @@ namespace MyMVCAppCS.Controllers
         }
 
         /// <summary>
-        /// Name: _MarkersInMapBounds
+        /// Name: _HillsInClassInBounds
         /// Desc: Given a map bounds defition which is a rectangle of SW and NE points in lat/long format,
         ///          a) query database for markers in these bounds
         ///          b) return the set of markers in 

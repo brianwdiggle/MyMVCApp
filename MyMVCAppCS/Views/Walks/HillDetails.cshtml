@@ -91,8 +91,8 @@ else
                 <tr>
                     <td>@iAscentCounter.ToString(Thread.CurrentThread.CurrentCulture)</td>
                     <td>@Html.Encode(String.Format("{0:D}", oAscent.AscentDate))</td>
-                    <td><a href="~/Walks/Details/@oAscent.Walk.WalkId">@oAscent.Walk.WalkTitle</a></td>
-                    <td><a href="~/Walks/Details/@oAscent.Walk.WalkId">@oAscent.Walk.WalkSummary</a></td>
+                    <td><a href="~/Walk/Details/@oAscent.Walk.WalkId">@oAscent.Walk.WalkTitle</a></td>
+                    <td><a href="~/Walk/Details/@oAscent.Walk.WalkId">@oAscent.Walk.WalkSummary</a></td>
                 </tr>
                 iAscentCounter = iAscentCounter + 1;
             }

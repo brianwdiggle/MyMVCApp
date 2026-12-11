@@ -27,7 +27,7 @@
         <td>
             @if (Model.HillnumberNavigation != null)
             {
-                @Html.ActionLink(Model.HillnumberNavigation.Hillname, "HillDetails", "Walks", new { id = Model.Hillnumber }, null)
+                @Html.ActionLink(Model.HillnumberNavigation.Hillname, "HillDetails", "Walk", new { id = Model.Hillnumber }, null)
             }
         </td>
     </tr>
@@ -36,7 +36,7 @@
         <td>
             @if (Model.WalkId != null)
             {
-                @Html.ActionLink(Model.Walk.WalkTitle, "Details", "Walks", new { id = Model.WalkId }, null)
+                @Html.ActionLink(Model.Walk.WalkTitle, "Details", "Walk", new { id = Model.WalkId }, null)
             }
             else
             {
@@ -87,7 +87,7 @@
                     @: Not yet re-found
                 }
             </td>
-            <td>@Html.ActionLink(oMarkerObs.Walk.WalkTitle, "Details", "Walks", new { id = oMarkerObs.WalkId }, null)</td>
+            <td>@Html.ActionLink(oMarkerObs.Walk.WalkTitle, "Details", "Walk", new { id = oMarkerObs.WalkId }, null)</td>
             <td>@oMarkerObs.ObservationText</td>
         </tr>
     }

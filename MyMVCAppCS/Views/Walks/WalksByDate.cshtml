@@ -1,5 +1,5 @@
 ﻿@using MyMVCApp.DALEF.Entities
-@model MyMVCAppCS.Models.PaginatedListMVC<MyMVCApp.DALEF.Entities.Walk>
+@model MyMVCApp.Model.PaginatedListMVC<MyMVCApp.DALEF.Entities.Walk>
 
     @{ ViewBag.Title = "Walks Sorted by Date";}
 
@@ -30,7 +30,7 @@
                 {
     @Html.ActionLink("Date", "WalksByDate", new { OrderBy = "DateDesc" })}
             </th>
-            <th>
+            <th>                                                                                 Thanks
                 @if (ViewData["OrderBy"].Equals("Title"))
                 {
     <strong>
