@@ -9,15 +9,9 @@ using MVCAppCore.ViewModels;
 using MyMVCApp.DALEF;
 using MyMVCApp.DALEF.Entities;
 using MyMVCApp.DALEF.Interfaces;
-using MyMVCApp.DALEF.Repositories;
 using MyMVCApp.ImagePreparer;
 using MyMVCApp.Model;
 using MyMVCAppCore.Extensions;
-using System;
-using System.Collections.Generic;
-using System.IO;
-using System.Linq;
-using System.Web;
 
 namespace MyMVCAppCore.Controllers
 {
@@ -38,6 +32,16 @@ namespace MyMVCAppCore.Controllers
             _env = env ?? throw new ArgumentNullException(nameof(env));
             _configuration = configuration ?? throw new ArgumentNullException(nameof(configuration));
             _appState = appState ?? throw new ArgumentNullException(nameof(appState));
+        }
+
+        private string GetImagesRootPath()
+        {
+            string configuredPath = _configuration["AppSettings:ImagesRootPath"] ?? "";
+            if (!string.IsNullOrWhiteSpace(configuredPath))
+            {
+                return configuredPath.TrimEnd('/', '\\');
+            }
+            return GetImagesRootPath();
         }
 
 
@@ -550,7 +554,11 @@ namespace MyMVCAppCore.Controllers
             string strTotalTime = WalkingStick.ConvertTotalTimeToString(oWalk.WalkTotalTime, false);
             ViewData["TotalTime"] = strTotalTime;
 
-            string imagesDir = Path.Combine(_env.WebRootPath, "Content", "images").Replace("\\", "/") + "/";
+            // WalkAssociatedFileName already starts with "Content/images/...", so pass the wwwroot base path:
+            string webRootDir = (Directory.GetParent(GetImagesRootPath())?.Parent?.FullName ?? _env.WebRootPath)
+                .Replace("\\", "/") + "/";
+
+            string imagesRootDir = GetImagesRootPath().Replace("\\", "/") + "/";
 
             // ---If there is a GPX track file for this walk, read it from file for Leaflet---
             var oGPXs = oWalk.Walk_AssociatedFiles.Where(w => w.WalkAssociatedFileType == "GPX File").ToList();
@@ -559,7 +567,12 @@ namespace MyMVCAppCore.Controllers
                 List<Trackpoint> lstTrackpoints = [];
                 foreach (Walk_AssociatedFile waf in oGPXs)
                 {
-                    lstTrackpoints = WalkingStick.LoadTrackFromGPXFile(waf.WalkAssociatedFileName, imagesDir);
+                    string relPath = waf.WalkAssociatedFileName.Replace("\\", "/");
+                    if (relPath.StartsWith("Content/images/", StringComparison.OrdinalIgnoreCase))
+                    {
+                        relPath = relPath.Substring("Content/images/".Length);
+                    }
+                    lstTrackpoints = WalkingStick.LoadTrackFromGPXFile(relPath.TrimStart('/'), imagesRootDir);
                 }
 
                 if (lstTrackpoints.Count > 0)
@@ -576,7 +589,12 @@ namespace MyMVCAppCore.Controllers
                 List<Trackpoint> lstTrackpoints = [];
                 foreach (Walk_AssociatedFile waf in oRouteGPXs)
                 {
-                    lstTrackpoints = WalkingStick.LoadRouteFromGPXFile(waf.WalkAssociatedFileName, imagesDir);
+                    string relPath = waf.WalkAssociatedFileName.Replace("\\", "/");
+                    if (relPath.StartsWith("Content/images/", StringComparison.OrdinalIgnoreCase))
+                    {
+                        relPath = relPath.Substring("Content/images/".Length);
+                    }
+                    lstTrackpoints = WalkingStick.LoadRouteFromGPXFile(relPath.TrimStart('/'), imagesRootDir);
                 }
 
                 if (lstTrackpoints.Count > 0)
@@ -659,6 +677,7 @@ namespace MyMVCAppCore.Controllers
 
             return View(oWalk);
         }
+
 
         /// <summary>
         /// Edit Walk (GET)
@@ -776,7 +795,7 @@ namespace MyMVCAppCore.Controllers
             };
             imgResizer.ResizeImagesInDirectory();
 
-            string imagesRootUrlPath = Path.Combine(_env.WebRootPath, "Content", "images").Replace("\\", "/") + "/";
+            string imagesRootUrlPath = GetImagesRootPath().Replace("\\", "/") + "/";
             List<Walk_AssociatedFile> arWalkAssociatedFiles = WalkingStick.FillWalkAssociatedFilesUsingNameTemplate(
                 iWalkID,
                 formNvc,
@@ -978,7 +997,7 @@ namespace MyMVCAppCore.Controllers
             }
 
             string strPath = imagepath.Substring(0, iLoc);
-            string strRootPath = Path.Combine(_env.WebRootPath, "Content", "images").Replace("\\", "/") + "/";
+            string strRootPath = GetImagesRootPath().Replace("\\", "/") + "/";
 
             if (!WalkingStick.DetermineIfDirectoryExists(strRootPath + strPath))
             {

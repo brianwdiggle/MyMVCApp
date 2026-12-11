@@ -1,5 +1,7 @@
 ﻿
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.Extensions.Configuration;
+
 using MyMVCAppCore.Extensions;
 using MyMVCAppCore.ViewModels; 
 using MyMVCApp.DALEF.Entities;
@@ -13,11 +15,26 @@ namespace MyMVCAppCore.Controllers
     {
         private readonly IWalkingRepository _repository;
         private readonly IWebHostEnvironment _env;
+        private readonly IConfiguration _configuration;
 
-        public SearchController(IWalkingRepository repository, IWebHostEnvironment env)
+        public SearchController(
+            IWalkingRepository repository,
+            IWebHostEnvironment env,
+            IConfiguration configuration)
         {
             _repository = repository ?? throw new ArgumentNullException(nameof(repository));
             _env = env ?? throw new ArgumentNullException(nameof(env));
+            _configuration = configuration ?? throw new ArgumentNullException(nameof(configuration));
+        }
+
+        private string GetImagesRootPath()
+        {
+            string configuredPath = _configuration["AppSettings:ImagesRootPath"] ?? "";
+            if (!string.IsNullOrWhiteSpace(configuredPath))
+            {
+                return configuredPath.TrimEnd('/', '\\');
+            }
+            return Path.Combine(_env.WebRootPath, "Content", "images");
         }
 
         // GET: /Search/
