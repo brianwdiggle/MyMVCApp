@@ -14,6 +14,10 @@
   </ItemGroup>
 
   <ItemGroup>
+    <PackageReference Include="Newtonsoft.Json" Version="13.0.3" />
+  </ItemGroup>
+
+  <ItemGroup>
     <ProjectReference Include="..\DALEF\MyMVCApp.DALEF.csproj" />
     <ProjectReference Include="..\ImagePreparer\ImagePreparer.csproj" />
     <ProjectReference Include="..\MyMVCApp.Model\MyMVCApp.Model.csproj" />
