@@ -5,14 +5,9 @@
 @using Newtonsoft.Json
 @inject MVCAppCore.Services.IAppStateService AppState
 
-
 @model Walk
 @{
     ViewBag.Title = Model.WalkTitle + ", " + String.Format("{0:D}", Model.WalkDate);
-}
-@section ViewSpecificHead
-{
-    <script type="text/javascript" src="~/Scripts/jquery-2.1.1.js"></script>
 }
 <div class="details">
     <table>

@@ -1,22 +1,12 @@
 ﻿@model MyMVCApp.DALEF.Entities.Marker
 
 @{ViewBag.Title = "Create Marker"; }
-
-@section ViewSpecificHead
-{
-<link type="text/css" href="~/Content/jquery-ui.css" rel="Stylesheet" />
-<script type="text/javascript" src="~/Scripts/jquery-2.1.1.js"></script>
-<script type="text/javascript" src="~/Scripts/jquery-ui-1.11.1.js"></script>
-<script type="text/javascript" src="~/Scripts/jquery.validate.js"></script>
-
-}
     
 <script type="text/javascript">
     
     function getHome() {
         return document.getElementById("ApplicationRoot").href;
     }
-
 
     $(function () {
         $().ready(function() {
@@ -46,9 +36,6 @@
                     $("#WalkID").val(walkid);
                 } 
             });
-
-
-    
         });
     
         /*----Associate a datepicker widget ( from jQuery/UI/DatePicker ) with the WalkDate text box----*/

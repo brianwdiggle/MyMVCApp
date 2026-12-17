@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.ComponentModel.DataAnnotations;
 
 // Code scaffolded by EF Core assumes nullable reference types (NRTs) are not used or disabled.
 // If you have enabled NRTs for your project, then un-comment the following line:
@@ -18,7 +19,9 @@ namespace MyMVCApp.DALEF.Entities
         }
 
         public int WalkId { get; set; }
+        [Display(Name = "Walk Date")]
         public DateTime WalkDate { get; set; }
+
         public string WalkDescription { get; set; }
         public string WalkTitle { get; set; }
         public string WalkSummary { get; set; }
